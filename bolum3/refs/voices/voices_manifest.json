@@ -1,0 +1,84 @@
+{
+  "provider": "elevenlabs",
+  "model_id": "eleven_multilingual_v2",
+  "narrator": {
+    "voice_id": "mF7tIc9VLrznhGooGjaT",
+    "provider": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "status": "library_voice_requires_paid_tier_api"
+  },
+  "speakers": {
+    "Ertuğrul": {
+      "key": "ertugrul",
+      "voice": "Adam (pNInz6obpgDQGcFmaJgB)",
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_ertugrul.wav"
+    },
+    "Süleyman Şah": {
+      "key": "suleyman_sah",
+      "voice": "Bill (pqHfZKP75CvOlQylNhV4)",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_suleyman_sah.wav"
+    },
+    "Kara Toygar": {
+      "key": "kara_toygar",
+      "voice": "Callum (N2lVS1w4EtoT3dr4eOWO)",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_kara_toygar.wav"
+    },
+    "Emir El Aziz": {
+      "key": "emir_el_aziz",
+      "voice": "Daniel (onwK4e9ZLuTAKqWW03F9)",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_emir_el_aziz.wav"
+    },
+    "Gündoğdu": {
+      "key": "gundogdu_bey",
+      "voice": "Liam (TX3LPaxmHKxFdv7VOQHJ)",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_gundogdu_bey.wav"
+    },
+    "Deli Demir": {
+      "key": "deli_demir",
+      "voice": "George (JBFqnCBsd6RMkjVDRZzb)",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_deli_demir.wav"
+    },
+    "Kurdoğlu": {
+      "key": "kurdoglu",
+      "voice": "Brian (nPczCjzI2devNBz1zQrb)",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_kurdoglu.wav"
+    },
+    "Afşin Bey": {
+      "key": "afsin_bey",
+      "voice": "Chris (iP95p4xoKVk53GoZ742B)",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_afsin_bey.wav"
+    },
+    "Şehzade Numan": {
+      "key": "sehzade_numan",
+      "voice": "Eric (cjVigY5qzO86Huf0OWal)",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_sehzade_numan.wav"
+    },
+    "Halime": {
+      "key": "halime_hatun",
+      "voice": "Sarah (EXAVITQu4vr4xnSDxMaL)",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_halime_hatun.wav"
+    },
+    "Selcan": {
+      "key": "selcan_hatun",
+      "voice": "Laura (FGY2WhTYpPnrIDTdsKH5)",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_selcan_hatun.wav"
+    },
+    "Rachelle": {
+      "key": "rachelle",
+      "voice": "Lily (pFZP5JQG7iQjIQuC4Bku)",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "wav": "/Users/hakantatli/Video/bolum3/refs/voices/voice_rachelle.wav"
+    }
+  }
+}

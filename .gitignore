@@ -1,0 +1,54 @@
+# Allowlist strategy: ignore everything at root unless explicitly tracked for the Ertugrul series.
+/*
+
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/ertugrul-bolum1-*.md
+!/ertugrul_comfyui_colab.ipynb
+!/karakter-rehberi.md
+!/flow-prompts*.txt
+!/seslendirme-youtube-*.txt
+!/seslendirme-zaman-kodlu-*.md
+!/youtube-seo-paketi.md
+!/the-founding-cut-*.jpg
+!/generate-voice*.mjs
+!/bolum[0-9]/
+!/bolum[0-9][0-9]/
+
+# Secrets and local tooling
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Rendered videos and model weights
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.safetensors
+*.pth
+
+# Heavy generated audio (kept on disk, omitted from git to avoid bloating history / requiring LFS)
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# Regenerable render, mix, and QA directories inside each episode
+Sahne/
+Sahne_draft/
+output/
+shorts/
+mix_work/
+mix_work_*/
+ytsafe_work/
+audio_audit/
+check_frames/
+last_frames/
+orig_before_fade/

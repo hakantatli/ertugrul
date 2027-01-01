@@ -1,0 +1,214 @@
+{
+  "characters": {
+    "afsin_bey": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/afsin_bey_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/afsin_bey_body.png",
+      "src_portrait": "resim_20261201144518.jpg",
+      "src_body": "resim_20261201144526.jpg"
+    },
+    "akcakoca": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/akcakoca_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/akcakoca_body.png",
+      "src_portrait": "resim_20261210182938.jpg",
+      "src_body": "resim_20261210183007.jpg"
+    },
+    "atabey_sahabettin": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/atabey_sahabettin_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/atabey_sahabettin_body.png",
+      "src_portrait": "resim_20261210182820.jpg",
+      "src_body": "resim_20261210182736.jpg"
+    },
+    "aykiz": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/aykiz_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/aykiz_body.png",
+      "src_portrait": "flow_bolum9_new_refs_scene-01.jpeg",
+      "src_body": "flow_bolum9_new_refs_scene-02.jpeg"
+    },
+    "bamsi_beyrek": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/bamsi_beyrek_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/bamsi_beyrek_body.png",
+      "src_portrait": "resim_20261130113859.jpg",
+      "src_body": "resim_20261130113910.jpg"
+    },
+    "claudius": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/claudius_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/claudius_body.png",
+      "src_portrait": "resim_20261210183256.jpg",
+      "src_body": "resim_20261210183306.jpg"
+    },
+    "deli_demir": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/deli_demir_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/deli_demir_body.png",
+      "src_portrait": "resim_20261201144502.jpg",
+      "src_body": "resim_20261201144511.jpg"
+    },
+    "dogan_alp": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/dogan_alp_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/dogan_alp_body.png",
+      "src_portrait": "resim_20261130113917.jpg",
+      "src_body": "resim_20261130113926.jpg"
+    },
+    "elenora": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/elenora_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/elenora_body.png",
+      "src_portrait": "resim_20261210183121.jpg",
+      "src_body": "resim_20261210183133.jpg"
+    },
+    "emir_el_aziz": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/emir_el_aziz_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/emir_el_aziz_body.png",
+      "src_portrait": "resim_20261206190035.jpg",
+      "src_body": "resim_20261206190049.jpg"
+    },
+    "ertugrul": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/ertugrul_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/ertugrul_body.png",
+      "src_portrait": "portre.webp",
+      "src_body": "govde.webp"
+    },
+    "esma": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/esma_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/esma_body.png",
+      "src_portrait": "flow_bolum9_new_refs_scene-03.jpeg",
+      "src_body": "flow_bolum9_new_refs_scene-04.jpeg"
+    },
+    "gokce_hatun": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/gokce_hatun_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/gokce_hatun_body.png",
+      "src_portrait": "resim_20261130113838.jpg",
+      "src_body": "resim_20261130113848.jpg"
+    },
+    "gundogdu_bey": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/gundogdu_bey_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/gundogdu_bey_body.png",
+      "src_portrait": "resim_20261130113745.jpg",
+      "src_body": "resim_20261130113759.jpg"
+    },
+    "halime_hatun": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/halime_hatun_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/halime_hatun_body.png",
+      "src_portrait": "resim_20261130114134.jpg",
+      "src_body": "resim_20261130114147.jpg"
+    },
+    "hayme_ana": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/hayme_ana_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/hayme_ana_body.png",
+      "src_portrait": "resim_20261130114057.jpg",
+      "src_body": "resim_20261130114117.jpg"
+    },
+    "ibni_arabi": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/ibni_arabi_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/ibni_arabi_body.png",
+      "src_portrait": "resim_20261130113935.jpg",
+      "src_body": "resim_20261130113947.jpg"
+    },
+    "izadora": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/izadora_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/izadora_body.png",
+      "src_portrait": "resim_20261215113530.jpg",
+      "src_body": "resim_20261215113556.jpg"
+    },
+    "kara_toygar": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/kara_toygar_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/kara_toygar_body.png",
+      "src_portrait": "resim_20261130113338.jpg",
+      "src_body": "resim_20261130113349.jpg"
+    },
+    "kurdoglu": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/kurdoglu_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/kurdoglu_body.png",
+      "src_portrait": "Kurtoglu.jpg",
+      "src_body": "resim_20261130113832.jpg"
+    },
+    "leyla_hatun": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/leyla_hatun_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/leyla_hatun_body.png",
+      "src_portrait": "portre.jpg",
+      "src_body": "resim_20261226152853.jpg"
+    },
+    "nasir": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/nasir_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/nasir_body.png",
+      "src_portrait": "resim_20261206190128.jpg",
+      "src_body": "resim_20261206190138.jpg"
+    },
+    "rachelle": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/rachelle_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/rachelle_body.png",
+      "src_portrait": "resim_20261206185916.jpg",
+      "src_body": "resim_20261206190025.jpg"
+    },
+    "sehzade_numan": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/sehzade_numan_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/sehzade_numan_body.png",
+      "src_portrait": "resim_20261130113655.jpg",
+      "src_body": "resim_20261130113712.jpg"
+    },
+    "sehzade_yigit": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/sehzade_yigit_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/sehzade_yigit_body.png",
+      "src_portrait": "resim_20261130113638.jpg",
+      "src_body": "resim_20261130113648.jpg"
+    },
+    "selcan_hatun": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/selcan_hatun_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/selcan_hatun_body.png",
+      "src_portrait": "resim_20261201144440.jpg",
+      "src_body": "resim_20261201144454.jpg"
+    },
+    "selcan_hatun_pregnant": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/selcan_hatun_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/selcan_hatun_pregnant_body.png",
+      "src_portrait": "resim_20261201144440.jpg",
+      "src_body": "hamile.jpg"
+    },
+    "suleyman_sah": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/suleyman_sah_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/suleyman_sah_body.png",
+      "src_portrait": "resim_20261130113729.jpg",
+      "src_body": "resim_20261130095431.jpg"
+    },
+    "titus": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/titus_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/titus_body.png",
+      "src_portrait": "resim_20261130113356.jpg",
+      "src_body": "resim_20261130113416.jpg"
+    },
+    "titus_tuccar": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/titus_tuccar_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/titus_tuccar_body.png",
+      "src_portrait": "resim_20261130114200.jpg",
+      "src_body": "resim_20261130114212.jpg"
+    },
+    "turgut_alp": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/turgut_alp_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/turgut_alp_body.png",
+      "src_portrait": "resim_20261130114034.jpg",
+      "src_body": "resim_20261130114051.jpg"
+    },
+    "ustad_petruccio": {
+      "portrait": "/Users/hakantatli/Video/bolum9/refs/ustad_petruccio_portrait.png",
+      "body": "/Users/hakantatli/Video/bolum9/refs/ustad_petruccio_body.png",
+      "src_portrait": "resim_20261130114014.jpg",
+      "src_body": "resim_20261130114027.jpg"
+    }
+  },
+  "locations": {
+    "dag_gecidi_kampi": "/Users/hakantatli/Video/bolum9/refs/loc_dag_gecidi_kampi.png",
+    "dag_magarasi_siginagi": "/Users/hakantatli/Video/bolum9/refs/loc_dag_magarasi_siginagi.png",
+    "halep_avlusu": "/Users/hakantatli/Video/bolum9/refs/loc_halep_avlusu.png",
+    "halep_hani_ici": "/Users/hakantatli/Video/bolum9/refs/loc_halep_hani_ici.png",
+    "halep_saray_odasi": "/Users/hakantatli/Video/bolum9/refs/loc_halep_saray_odasi.png",
+    "halep_saray_odasi_night": "/Users/hakantatli/Video/bolum9/refs/loc_halep_saray_odasi_night.png",
+    "halep_saray_zindani": "/Users/hakantatli/Video/bolum9/refs/loc_halep_saray_zindani.png",
+    "halep_taht_salonu": "/Users/hakantatli/Video/bolum9/refs/loc_halep_taht_salonu.png",
+    "halep_yolu_kervan_gecidi": "/Users/hakantatli/Video/bolum9/refs/loc_halep_yolu_kervan_gecidi.png",
+    "ibni_arabi_dergahi": "/Users/hakantatli/Video/bolum9/refs/loc_ibni_arabi_dergahi.png",
+    "kara_toygar_karargah": "/Users/hakantatli/Video/bolum9/refs/loc_kara_toygar_karargah.png",
+    "kayi_obasi": "/Users/hakantatli/Video/bolum9/refs/loc_kayi_obasi.png",
+    "snowy_forest": "/Users/hakantatli/Video/bolum9/refs/loc_snowy_forest.png",
+    "tapinak_zindani": "/Users/hakantatli/Video/bolum9/refs/loc_tapinak_zindani.png",
+    "tapinak_zindani_kapali": "/Users/hakantatli/Video/bolum9/refs/loc_tapinak_zindani_kapali.png",
+    "toy_cadiri": "/Users/hakantatli/Video/bolum9/refs/loc_toy_cadiri.png"
+  }
+}

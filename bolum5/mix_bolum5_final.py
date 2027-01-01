@@ -1,0 +1,820 @@
+from __future__ import annotations
+
+import array
+import json
+import math
+import re
+import subprocess
+import tempfile
+import wave
+from pathlib import Path
+
+BOLUM5_DIR = Path("/Users/hakantatli/Video/bolum5")
+SAHNE_DIR = BOLUM5_DIR / "Sahne"
+AUDIO_DIR = BOLUM5_DIR / "audio_tr"
+BGM_DIR = Path("/Users/hakantatli/Video/bolum4/audio_tr/bgm")
+
+TIMECODES_TXT = BOLUM5_DIR / "bolum5_timecodes.txt"
+SPEECH_WINDOWS_TXT = AUDIO_DIR / "speech_windows.txt"
+FINAL_DRY_MP4 = BOLUM5_DIR / "Bolum5_TR_Final.mp4"
+FINAL_BGM_MP4 = BOLUM5_DIR / "Bolum5_TR_Final_Muzikli.mp4"
+
+FFMPEG_BIN = "/opt/homebrew/bin/ffmpeg"
+FFPROBE_BIN = "/opt/homebrew/bin/ffprobe"
+SR = 48000
+FPS = 24.0
+SAMPLES_PER_FRAME = SR // int(FPS)
+assert SR % int(FPS) == 0
+
+NO_NARRATOR_SCENES = {2, 7, 9, 15, 21, 32, 38, 39}
+EXTEND_SCENES = {2, 7, 15, 32, 39, 40, 41}
+LEAD_SCENES = {5, 12, 17, 18, 23, 24, 28}
+
+MAX_TEMPO = 1.05
+MAX_SILENT_STRETCH = 2.40
+SCENE_MAX_STRETCH: dict[int, float] = {
+    25: 3.20,
+    33: 3.00,
+    37: 7.50,
+}
+
+SFX_DUCK_DB: dict[int, float] = {
+    10: -7.0,
+    29: -5.0,
+    34: -5.0,
+    41: -6.0,
+}
+
+VOCAL_POCKET_EQ = "highpass=f=45,equalizer=f=1200:t=q:w=0.8:g=-4.5,lowpass=f=8000"
+BGM_BASE_DB = -22.4
+BGM_DUCK_GAIN = 0.5012
+DUCK_RAMP_SEC = 0.35
+THEME_XFADE_SEC = 3.0
+EDGE_FADE_SEC = 1.5
+
+BGM_ARC_DEFS = [
+    (0, 5, "bgm_theme2_tension.wav"),
+    (6, 7, "bgm_theme3b_aleppo.wav"),
+    (8, 17, "bgm_theme2_tension.wav"),
+    (18, 22, "bgm_theme1_winter_oba.wav"),
+    (23, 25, "bgm_theme3b_aleppo.wav"),
+    (26, 26, "bgm_theme2_tension.wav"),
+    (27, 29, "bgm_theme1_winter_oba.wav"),
+    (30, 35, "bgm_theme2_tension.wav"),
+    (36, 39, "bgm_theme3a_healing.wav"),
+    (40, 41, "bgm_theme2_tension.wav"),
+]
+
+CHAR_SPEECH_INTERVALS: dict[int, tuple[float, float]] = {
+    1: (2.40, 6.95),
+    2: (1.15, 6.10),
+    3: (3.00, 7.40),
+    4: (1.05, 5.95),
+    5: (6.10, 11.30),
+    6: (2.70, 8.65),
+    7: (5.85, 9.70),
+    8: (1.80, 5.45),
+    9: (5.70, 12.05),
+    11: (1.40, 7.20),
+    12: (5.05, 11.05),
+    13: (1.85, 7.80),
+    14: (1.35, 7.50),
+    15: (5.85, 11.40),
+    16: (0.45, 6.55),
+    17: (5.75, 10.70),
+    18: (4.40, 9.35),
+    19: (1.80, 8.45),
+    20: (1.65, 6.50),
+    21: (0.50, 9.50),
+    22: (2.75, 8.20),
+    23: (4.55, 9.25),
+    24: (5.20, 11.40),
+    25: (2.45, 9.75),
+    26: (2.50, 7.75),
+    27: (2.95, 9.05),
+    28: (4.70, 10.90),
+    30: (2.30, 8.95),
+    31: (0.75, 7.05),
+    32: (0.65, 6.00),
+    33: (0.70, 8.50),
+    35: (1.40, 6.55),
+    36: (0.15, 5.55),
+    37: (1.30, 10.45),
+    38: (4.85, 11.85),
+    39: (4.55, 9.70),
+    40: (1.70, 6.60),
+}
+
+VOCAL_EQ = (
+    "highpass=f=70,equalizer=f=130:t=q:w=1.2:g=3.0,"
+    "equalizer=f=320:t=q:w=1.4:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=2.0,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=180:makeup=2,"
+    "loudnorm=I=-16:TP=-1.5:LRA=9"
+)
+
+
+def probe_duration(path: Path) -> float:
+    return float(
+        subprocess.check_output(
+            [FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+            text=True,
+        ).strip()
+    )
+
+
+def probe_nb_frames(path: Path) -> int:
+    return int(
+        subprocess.check_output(
+            [
+                FFPROBE_BIN, "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=nb_frames", "-of", "default=nw=1:nk=1", str(path),
+            ],
+            text=True,
+        ).strip()
+    )
+
+
+def concat_pcm_wavs(wav_paths: list[Path], out_wav: Path) -> int:
+    total_frames = 0
+    with wave.open(str(out_wav), "wb") as dst:
+        dst.setnchannels(2)
+        dst.setsampwidth(2)
+        dst.setframerate(SR)
+        for wav_path in wav_paths:
+            with wave.open(str(wav_path), "rb") as src:
+                if src.getnchannels() != 2 or src.getsampwidth() != 2 or src.getframerate() != SR:
+                    raise RuntimeError(f"Unexpected WAV format in {wav_path}")
+                frames = src.getnframes()
+                dst.writeframes(src.readframes(frames))
+                total_frames += frames
+    return total_frames
+
+
+def compact_silence_wav(src_wav: Path, dst_wav: Path, max_gap_sec: float = 0.22) -> None:
+    """Shorten internal pauses > max_gap_sec cleanly in mono 16-bit PCM without altering pitch."""
+    with wave.open(str(src_wav), "rb") as wf:
+        sr = wf.getframerate()
+        if wf.getnchannels() != 1 or wf.getsampwidth() != 2:
+            raise RuntimeError(f"Expected mono 16-bit PCM WAV: {src_wav}")
+        samples = array.array("h")
+        samples.frombytes(wf.readframes(wf.getnframes()))
+
+    win = int(0.02 * sr)
+    n_frames = len(samples) // win
+    if n_frames < 4:
+        dst_wav.write_bytes(src_wav.read_bytes())
+        return
+
+    rms_vals = [
+        math.sqrt(sum(x * x for x in samples[k * win : (k + 1) * win]) / win) / 32768.0
+        for k in range(n_frames)
+    ]
+    thresh = max(0.004, max(rms_vals) * 0.03)
+    sil = [r < thresh for r in rms_vals]
+    keep_wins = max(1, int(round(max_gap_sec / 0.02)))
+
+    out = array.array("h")
+    idx = 0
+    while idx < n_frames:
+        if not sil[idx]:
+            out.extend(samples[idx * win : (idx + 1) * win])
+            idx += 1
+        else:
+            end_idx = idx
+            while end_idx < n_frames and sil[end_idx]:
+                end_idx += 1
+            take = min(end_idx - idx, keep_wins)
+            out.extend(samples[idx * win : (idx + take) * win])
+            idx = end_idx
+    if n_frames * win < len(samples):
+        out.extend(samples[n_frames * win :])
+
+    with wave.open(str(dst_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out.tobytes())
+
+
+def prepare_narrator(scene_num: int, work_dir: Path, max_dur_opt: float | None = None) -> tuple[Path, float, float]:
+    """Trim outer silence, compact internal pauses, apply minimal tempo only if requested, and EQ."""
+    stem = f"narrator_s{scene_num:02d}_doc"
+    raw_wav = AUDIO_DIR / f"{stem}.wav"
+    if not raw_wav.is_file():
+        raise FileNotFoundError(f"Missing narrator WAV: {raw_wav}")
+
+    trimmed = work_dir / f"n_trim_{stem}.wav"
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(raw_wav),
+            "-af", "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB:stop_periods=-1:stop_duration=0.12:stop_threshold=-42dB",
+            "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(trimmed),
+        ],
+        check=True,
+    )
+    compacted = work_dir / f"n_comp_{stem}.wav"
+    compact_silence_wav(trimmed, compacted, max_gap_sec=0.22)
+    comp_dur = probe_duration(compacted)
+
+    tempo = 1.0
+    if max_dur_opt is not None and comp_dur > max_dur_opt:
+        tempo = min(MAX_TEMPO, comp_dur / max_dur_opt)
+        if comp_dur / tempo > max_dur_opt + 0.05:
+            raise RuntimeError(
+                f"Scene {scene_num:02d} narrator exceeds budget ({comp_dur:.2f}s > {max_dur_opt:.2f}s even at {MAX_TEMPO:.2f}x)."
+            )
+
+    proc_wav = work_dir / f"n_proc_{stem}.wav"
+    af_parts = [f"atempo={tempo:.4f}"] if tempo > 1.0 else []
+    af_parts.append(VOCAL_EQ)
+    est_dur = comp_dur / tempo
+    if est_dur > 0.1:
+        af_parts.append("afade=t=in:st=0:d=0.015")
+        af_parts.append(f"afade=t=out:st={max(0.0, est_dur - 0.025):.3f}:d=0.025")
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(compacted),
+            "-af", ",".join(af_parts),
+            "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(proc_wav),
+        ],
+        check=True,
+    )
+    return proc_wav, probe_duration(proc_wav), tempo
+
+
+def encode_video_simple(src_mp4: Path, out_mp4: Path, start_f: int, fade_out_dur: float | None = None) -> int:
+    """Encode untouched-rate scene video with optional Extend first-frame trim and finale fade-out."""
+    vf_parts: list[str] = []
+    if start_f > 0:
+        vf_parts.extend([f"trim=start_frame={start_f}", "setpts=PTS-STARTPTS"])
+    if fade_out_dur is not None:
+        vf_parts.append(f"fade=t=out:st={fade_out_dur - 1.0:.3f}:d=1.000")
+    vf_args = ["-vf", ",".join(vf_parts)] if vf_parts else []
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4),
+            *vf_args, "-an", "-r", "24", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-video_track_timescale", "12288", str(out_mp4),
+        ],
+        check=True,
+    )
+    return probe_nb_frames(out_mp4)
+
+
+def build_split_video(
+    src_mp4: Path,
+    out_mp4: Path,
+    start_f: int,
+    split_rel_f: int,
+    stretch: float,
+    stretch_head: bool,
+) -> int:
+    """Smoothly slow-stretch only the non-speaking video half, leaving spoken frames at 1.00x."""
+    cut_f = start_f + split_rel_f
+    if stretch_head:
+        fg = (
+            f"[0:v]split=2[va0][vb0];"
+            f"[va0]trim=start_frame={start_f}:end_frame={cut_f},"
+            f"setpts=(PTS-STARTPTS)*{stretch:.6f},"
+            f"framerate=fps=24:interp_start=0:interp_end=255:scene=100[va];"
+            f"[vb0]trim=start_frame={cut_f},setpts=PTS-STARTPTS[vb];"
+            f"[va][vb]concat=n=2:v=1:a=0[vout]"
+        )
+    else:
+        fg = (
+            f"[0:v]split=2[va0][vb0];"
+            f"[va0]trim=start_frame={start_f}:end_frame={cut_f},setpts=PTS-STARTPTS[va];"
+            f"[vb0]trim=start_frame={cut_f},"
+            f"setpts=(PTS-STARTPTS)*{stretch:.6f},"
+            f"framerate=fps=24:interp_start=0:interp_end=255:scene=100[vb];"
+            f"[va][vb]concat=n=2:v=1:a=0[vout]"
+        )
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4),
+            "-filter_complex", fg, "-map", "[vout]", "-an", "-r", "24",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-video_track_timescale", "12288", str(out_mp4),
+        ],
+        check=True,
+    )
+    return probe_nb_frames(out_mp4)
+
+
+def build_split_nat_graph(
+    start_s: int,
+    split_s: int,
+    a_samples: int,
+    b_samples: int,
+    stretch: float,
+    stretch_head: bool,
+) -> str:
+    """Match native ambient audio to split video stretch while keeping spoken section at 1.00x."""
+    base = f"[0:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo,asplit=2[aa0][ab0];"
+    rate = 1.0 / stretch
+    tempo_parts: list[str] = []
+    while rate < 0.5:
+        tempo_parts.append("atempo=0.5")
+        rate *= 2.0
+    tempo_parts.append(f"atempo={rate:.6f}")
+    tempo_str = ",".join(tempo_parts)
+    if stretch_head:
+        a_chain = (
+            f"[aa0]atrim=start_sample={start_s}:end_sample={split_s},asetpts=PTS-STARTPTS,"
+            f"{tempo_str},apad,atrim=0:end_sample={a_samples},asetpts=PTS-STARTPTS[aa];"
+        )
+        b_chain = (
+            f"[ab0]atrim=start_sample={split_s},asetpts=PTS-STARTPTS,"
+            f"apad,atrim=0:end_sample={b_samples},asetpts=PTS-STARTPTS[ab];"
+        )
+    else:
+        a_chain = (
+            f"[aa0]atrim=start_sample={start_s}:end_sample={split_s},asetpts=PTS-STARTPTS,"
+            f"apad,atrim=0:end_sample={a_samples},asetpts=PTS-STARTPTS[aa];"
+        )
+        b_chain = (
+            f"[ab0]atrim=start_sample={split_s},asetpts=PTS-STARTPTS,"
+            f"{tempo_str},apad,atrim=0:end_sample={b_samples},asetpts=PTS-STARTPTS[ab];"
+        )
+    return f"{base}{a_chain}{b_chain}[aa][ab]concat=n=2:v=0:a=1[nat0];"
+
+
+def normalize_master_audio(src_wav: Path, dst_wav: Path, total_samples: int) -> None:
+    """Two-pass EBU R128 loudness normalization with brickwall True Peak ceiling."""
+    pass1 = subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-hide_banner", "-i", str(src_wav),
+            "-af", "loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    matches = re.findall(r"\{[^{}]*\}", pass1.stderr, re.S)
+    if not matches:
+        raise RuntimeError(f"Failed to parse loudnorm stats from stderr:\n{pass1.stderr[-500:]}")
+    m = json.loads(matches[-1])
+    af_pass2 = (
+        f"loudnorm=I=-14:TP=-2.0:LRA=11"
+        f":measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+        f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
+        f":offset={m['target_offset']}:linear=true,"
+        f"aresample=192000,"
+        f"alimiter=limit=0.79:attack=1:release=50:level=false:latency=true,"
+        f"aresample={SR},"
+        f"apad=whole_len={total_samples},atrim=end_sample={total_samples}"
+    )
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_wav),
+            "-af", af_pass2, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(dst_wav),
+        ],
+        check=True,
+    )
+
+
+def build_nat_edge_filters(s_num: int, out_dur: float) -> list[str]:
+    """Mute MiniMax H3 boundary vocal onset/tail artifacts without touching real dialogue."""
+    filters: list[str] = []
+    if s_num in {10, 16, 21, 37}:
+        filters.append("afade=t=in:st=0:d=0.04")
+    else:
+        filters.extend(["volume=0:enable='lt(t,0.22)'", "afade=t=in:st=0.22:d=0.08"])
+
+    if s_num == 41:
+        filters.append(f"afade=t=out:st={out_dur - 1.0:.3f}:d=1.000")
+    elif s_num in {5, 9, 38}:
+        filters.append(f"afade=t=out:st={out_dur - 0.06:.3f}:d=0.06")
+    else:
+        filters.extend(
+            [
+                f"afade=t=out:st={out_dur - 0.25:.3f}:d=0.20",
+                f"volume=0:enable='gt(t,{out_dur - 0.05:.3f})'",
+            ]
+        )
+    return filters
+
+
+def build_stereo_ambient_theme(wav_path: Path, target_samples: int, target_db: float, work_dir: Path, idx: int) -> array.array:
+    """Apply vocal-pocket EQ and build a seamlessly looped stereo BGM segment."""
+    eq_wav = work_dir / f"bgm_eq_{idx}.wav"
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(wav_path),
+            "-af", VOCAL_POCKET_EQ, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(eq_wav),
+        ],
+        check=True,
+    )
+    with wave.open(str(eq_wav), "rb") as wf:
+        raw = array.array("h")
+        raw.frombytes(wf.readframes(wf.getnframes()))
+
+    n_pairs = len(raw) // 2
+    rms = math.sqrt(sum(x * x for x in raw) / max(len(raw), 1)) / 32768.0
+    max_abs = max((abs(x) for x in raw), default=1) / 32768.0
+    gain = min((10.0 ** (target_db / 20.0)) / max(rms, 1e-6), 0.35 / max(max_abs, 1e-6))
+
+    scaled = [int(max(-32767, min(32767, round(x * gain)))) for x in raw]
+    xfade_pairs = min(int(0.25 * SR), n_pairs // 4)
+    step = n_pairs - xfade_pairs
+
+    out = [0.0] * (target_samples * 2)
+    cur = 0
+    first = True
+    while cur < target_samples:
+        avail = min(n_pairs, target_samples - cur)
+        for p in range(avail):
+            g_in = (p / xfade_pairs) if (not first and p < xfade_pairs) else 1.0
+            if not first and p < xfade_pairs:
+                g_old = 1.0 - g_in
+                out[2 * (cur + p)] = out[2 * (cur + p)] * g_old + scaled[2 * p] * g_in
+                out[2 * (cur + p) + 1] = out[2 * (cur + p) + 1] * g_old + scaled[2 * p + 1] * g_in
+            else:
+                out[2 * (cur + p)] += scaled[2 * p]
+                out[2 * (cur + p) + 1] += scaled[2 * p + 1]
+        cur += step
+        first = False
+    return array.array("h", (int(max(-32767, min(32767, round(v)))) for v in out))
+
+
+def mix_bgm_onto_video(
+    video_only_mp4: Path,
+    dry_norm_wav: Path,
+    out_mp4: Path,
+    scene_bounds: dict[int, tuple[float, float]],
+    speech_windows: list[tuple[float, float]],
+    work_dir: Path,
+    total_samples: int,
+) -> None:
+    """Layer crossfaded, speech-ducked BGM onto the normalized dry mix and master to -14 LUFS."""
+    with wave.open(str(dry_norm_wav), "rb") as wf:
+        dry_pcm = array.array("h")
+        dry_pcm.frombytes(wf.readframes(wf.getnframes()))
+    n_pairs = len(dry_pcm) // 2
+
+    bed_f = [0.0] * (n_pairs * 2)
+    xfade_p = int(THEME_XFADE_SEC * SR)
+    for idx, (s_start, s_end, fname) in enumerate(BGM_ARC_DEFS):
+        t0 = scene_bounds[s_start][0]
+        t1 = scene_bounds[s_end][1]
+        p0 = max(0, int(round(t0 * SR)) - (xfade_p // 2 if idx > 0 else 0))
+        p1 = min(n_pairs, int(round(t1 * SR)) + (xfade_p // 2 if idx < len(BGM_ARC_DEFS) - 1 else 0))
+        seg_len = p1 - p0
+        if seg_len <= 0:
+            continue
+        seg = build_stereo_ambient_theme(BGM_DIR / fname, seg_len, BGM_BASE_DB, work_dir, idx)
+        for p in range(seg_len):
+            g = 1.0
+            if idx > 0 and p < xfade_p:
+                g *= p / xfade_p
+            if idx < len(BGM_ARC_DEFS) - 1 and p >= seg_len - xfade_p:
+                g *= (seg_len - 1 - p) / xfade_p
+            bed_f[2 * (p0 + p)] += seg[2 * p] * g
+            bed_f[2 * (p0 + p) + 1] += seg[2 * p + 1] * g
+
+    edge_p = int(EDGE_FADE_SEC * SR)
+    for p in range(min(edge_p, n_pairs)):
+        g = p / edge_p
+        bed_f[2 * p] *= g
+        bed_f[2 * p + 1] *= g
+        end_i = n_pairs - 1 - p
+        bed_f[2 * end_i] *= g
+        bed_f[2 * end_i + 1] *= g
+
+    block_sz = int(0.02 * SR)
+    n_blocks = (n_pairs + block_sz - 1) // block_sz
+    mask = [0.0] * n_blocks
+    for w0, w1 in speech_windows:
+        b0 = max(0, int(w0 / 0.02))
+        b1 = min(n_blocks, int(math.ceil(w1 / 0.02)))
+        for b in range(b0, b1):
+            mask[b] = 1.0
+
+    ramp_blocks = max(1, int(round(DUCK_RAMP_SEC / 0.02)))
+    half = ramp_blocks // 2
+    smooth_mask = [0.0] * n_blocks
+    for b in range(n_blocks):
+        lo = max(0, b - half)
+        hi = min(n_blocks, b + half + 1)
+        avg = sum(mask[lo:hi]) / (hi - lo)
+        smooth_mask[b] = min(1.0, avg * 1.4)
+
+    mix_pcm = array.array("h", [0] * (n_pairs * 2))
+    for p in range(n_pairs):
+        b = min(n_blocks - 1, p // block_sz)
+        duck = 1.0 - smooth_mask[b] * (1.0 - BGM_DUCK_GAIN)
+        l_val = dry_pcm[2 * p] + bed_f[2 * p] * duck
+        r_val = dry_pcm[2 * p + 1] + bed_f[2 * p + 1] * duck
+        mix_pcm[2 * p] = int(max(-32100, min(32100, round(l_val))))
+        mix_pcm[2 * p + 1] = int(max(-32100, min(32100, round(r_val))))
+
+    raw_bgm_wav = work_dir / "bgm_raw_master.wav"
+    with wave.open(str(raw_bgm_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(mix_pcm.tobytes())
+
+    norm_bgm_wav = work_dir / "bgm_norm_master.wav"
+    normalize_master_audio(raw_bgm_wav, norm_bgm_wav, total_samples)
+    subprocess.run(
+        [
+            FFMPEG_BIN, "-y", "-v", "error", "-i", str(video_only_mp4), "-i", str(norm_bgm_wav),
+            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", str(out_mp4),
+        ],
+        check=True,
+    )
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory(prefix="b5_final_") as tmp:
+        work_dir = Path(tmp)
+        vsegs: list[Path] = []
+        asegs: list[Path] = []
+        timecode_lines: list[str] = []
+        speech_windows: list[tuple[float, float]] = []
+        scene_bounds: dict[int, tuple[float, float]] = {}
+
+        t_cursor = 0.0
+        for s_num in range(42):
+            src_mp4 = SAHNE_DIR / f"{s_num:02d}.mp4"
+            if not src_mp4.is_file():
+                raise FileNotFoundError(f"Missing rendered clip: {src_mp4}")
+
+            src_frames = probe_nb_frames(src_mp4)
+            is_ext = s_num in EXTEND_SCENES
+            start_f = 1 if is_ext else 0
+            base_frames = src_frames - start_f
+            base_dur = base_frames / FPS
+            trim_offset = start_f / FPS
+            start_s = start_f * SAMPLES_PER_FRAME
+            max_stretch = SCENE_MAX_STRETCH.get(s_num, MAX_SILENT_STRETCH)
+
+            vseg = work_dir / f"vseg_{s_num:02d}.mp4"
+            aseg = work_dir / f"aseg_{s_num:02d}.wav"
+            tail_af = "alimiter=limit=0.89:attack=5:release=60:latency=1,apad,atrim=0:end_sample={samples}"
+
+            if s_num in NO_NARRATOR_SCENES:
+                actual_frames = encode_video_simple(src_mp4, vseg, start_f)
+                if actual_frames != base_frames:
+                    raise RuntimeError(f"Scene {s_num:02d} video frames {actual_frames} != {base_frames}")
+                out_dur = actual_frames / FPS
+                target_samples = actual_frames * SAMPLES_PER_FRAME
+
+                c0, c1 = CHAR_SPEECH_INTERVALS[s_num]
+                c0_adj = max(0.0, c0 - trim_offset)
+                c1_adj = min(out_dur, c1 - trim_offset)
+                speech_windows.append((t_cursor + c0_adj, t_cursor + c1_adj))
+                print(
+                    f"S{s_num:02d} [PURE ]: dur={out_dur:5.2f}s (1.00x) | [PURE DIALOGUE] char@{c0_adj:.2f}->{c1_adj:.2f}s",
+                    flush=True,
+                )
+                nat_chain = f"aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo"
+                if start_s > 0:
+                    nat_chain += f",atrim=start_sample={start_s},asetpts=PTS-STARTPTS"
+                nat_chain += "," + ",".join(build_nat_edge_filters(s_num, out_dur))
+                subprocess.run(
+                    [
+                        FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4),
+                        "-vn", "-af", f"{nat_chain},{tail_af.format(samples=target_samples)}",
+                        "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(aseg),
+                    ],
+                    check=True,
+                )
+            else:
+                narr_wav, narr_dur, tempo = prepare_narrator(s_num, work_dir)
+                nat_post_filters: list[str] = []
+
+                if s_num not in CHAR_SPEECH_INTERVALS:
+                    pos_label = "MONTG"
+                    delay_sec = 0.35
+                    end_pad = 1.25 if s_num == 41 else 0.70
+                    needed_dur = delay_sec + narr_dur + end_pad
+                    stretch = 1.0 if needed_dur <= base_dur else min(max_stretch, needed_dur / base_dur)
+
+                    if stretch > 1.005:
+                        vf_str = (
+                            f"trim=start_frame={start_f},setpts=(PTS-STARTPTS)*{stretch:.6f},"
+                            f"framerate=fps=24:interp_start=0:interp_end=255:scene=100"
+                        )
+                        if s_num == 41:
+                            vseg_pre = work_dir / f"vseg_{s_num:02d}_pre.mp4"
+                            subprocess.run(
+                                [
+                                    FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4),
+                                    "-vf", vf_str, "-an", "-r", "24", "-c:v", "libx264", "-preset", "medium",
+                                    "-crf", "18", "-pix_fmt", "yuv420p", "-video_track_timescale", "12288", str(vseg_pre),
+                                ],
+                                check=True,
+                            )
+                            actual_frames = encode_video_simple(
+                                vseg_pre, vseg, start_f=0, fade_out_dur=probe_nb_frames(vseg_pre) / FPS
+                            )
+                        else:
+                            subprocess.run(
+                                [
+                                    FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4),
+                                    "-vf", vf_str, "-an", "-r", "24", "-c:v", "libx264", "-preset", "medium",
+                                    "-crf", "18", "-pix_fmt", "yuv420p", "-video_track_timescale", "12288", str(vseg),
+                                ],
+                                check=True,
+                            )
+                            actual_frames = probe_nb_frames(vseg)
+                    else:
+                        actual_frames = encode_video_simple(
+                            src_mp4, vseg, start_f, fade_out_dur=base_dur if s_num == 41 else None
+                        )
+
+                    out_dur = actual_frames / FPS
+                    target_samples = actual_frames * SAMPLES_PER_FRAME
+                    nat_prefix = f"[0:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo"
+                    if start_s > 0:
+                        nat_prefix += f",atrim=start_sample={start_s},asetpts=PTS-STARTPTS"
+                    if stretch > 1.005:
+                        nat_prefix += f",atempo={1.0 / stretch:.6f}"
+                    nat_graph = f"{nat_prefix}[nat0];"
+
+                    req_pad = 1.05 if s_num == 41 else 0.50
+                    if delay_sec + narr_dur > out_dur - req_pad:
+                        narr_wav, narr_dur, tempo = prepare_narrator(
+                            s_num, work_dir, max_dur_opt=out_dur - delay_sec - req_pad
+                        )
+                    margin = out_dur - (delay_sec + narr_dur)
+
+                elif s_num in LEAD_SCENES:
+                    pos_label = "LEAD "
+                    c0, c1 = CHAR_SPEECH_INTERVALS[s_num]
+                    c0_adj = max(0.0, c0 - trim_offset)
+                    c1_adj = min(base_dur, c1 - trim_offset)
+                    split_rel_f = max(12, int(math.floor((c0_adj - 0.30) * FPS)))
+                    split_t = split_rel_f / FPS
+                    split_s = (start_f + split_rel_f) * SAMPLES_PER_FRAME
+                    delay_sec = 0.30
+                    needed_c0 = delay_sec + narr_dur + 0.45
+
+                    if needed_c0 <= c0_adj:
+                        stretch = 1.0
+                        actual_frames = encode_video_simple(src_mp4, vseg, start_f)
+                        out_dur = actual_frames / FPS
+                        target_samples = actual_frames * SAMPLES_PER_FRAME
+                        actual_c0, actual_c1 = c0_adj, c1_adj
+                        nat_chain = f"[0:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo"
+                        if start_s > 0:
+                            nat_chain += f",atrim=start_sample={start_s},asetpts=PTS-STARTPTS"
+                        nat_graph = f"{nat_chain}[nat0];"
+                    else:
+                        stretch = min(max_stretch, (split_t + (needed_c0 - c0_adj)) / split_t)
+                        actual_frames = build_split_video(src_mp4, vseg, start_f, split_rel_f, stretch, stretch_head=True)
+                        out_dur = actual_frames / FPS
+                        b_frames = base_frames - split_rel_f
+                        a_frames = actual_frames - b_frames
+                        target_samples = actual_frames * SAMPLES_PER_FRAME
+                        nat_graph = build_split_nat_graph(
+                            start_s, split_s, a_frames * SAMPLES_PER_FRAME, b_frames * SAMPLES_PER_FRAME, stretch, stretch_head=True
+                        )
+                        shift = (a_frames - split_rel_f) / FPS
+                        actual_c0, actual_c1 = c0_adj + shift, c1_adj + shift
+
+                    if delay_sec + narr_dur > actual_c0 - 0.35:
+                        narr_wav, narr_dur, tempo = prepare_narrator(
+                            s_num, work_dir, max_dur_opt=actual_c0 - delay_sec - 0.35
+                        )
+                    margin = actual_c0 - (delay_sec + narr_dur)
+                    speech_windows.append((t_cursor + actual_c0, t_cursor + actual_c1))
+
+                else:
+                    pos_label = "TRAIL"
+                    c0, c1 = CHAR_SPEECH_INTERVALS[s_num]
+                    c0_adj = max(0.0, c0 - trim_offset)
+                    c1_adj = min(base_dur, c1 - trim_offset)
+                    split_rel_f = min(base_frames - 12, int(math.ceil((c1_adj + 0.25) * FPS)))
+                    split_t = split_rel_f / FPS
+                    split_s = (start_f + split_rel_f) * SAMPLES_PER_FRAME
+                    delay_sec = c1_adj + 0.40
+                    needed_dur = delay_sec + narr_dur + 0.65
+
+                    if needed_dur <= base_dur:
+                        stretch = 1.0
+                        actual_frames = encode_video_simple(src_mp4, vseg, start_f)
+                        out_dur = actual_frames / FPS
+                        target_samples = actual_frames * SAMPLES_PER_FRAME
+                        nat_chain = f"[0:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo"
+                        if start_s > 0:
+                            nat_chain += f",atrim=start_sample={start_s},asetpts=PTS-STARTPTS"
+                        nat_graph = f"{nat_chain}[nat0];"
+                    else:
+                        stretch = min(max_stretch, (needed_dur - split_t) / (base_dur - split_t))
+                        actual_frames = build_split_video(src_mp4, vseg, start_f, split_rel_f, stretch, stretch_head=False)
+                        out_dur = actual_frames / FPS
+                        a_frames = split_rel_f
+                        b_frames = actual_frames - a_frames
+                        target_samples = actual_frames * SAMPLES_PER_FRAME
+                        nat_graph = build_split_nat_graph(
+                            start_s, split_s, a_frames * SAMPLES_PER_FRAME, b_frames * SAMPLES_PER_FRAME, stretch, stretch_head=False
+                        )
+
+                    if delay_sec + narr_dur > out_dur - 0.50:
+                        narr_wav, narr_dur, tempo = prepare_narrator(
+                            s_num, work_dir, max_dur_opt=out_dur - delay_sec - 0.50
+                        )
+                    margin = out_dur - (delay_sec + narr_dur)
+                    speech_windows.append((t_cursor + c0_adj, t_cursor + c1_adj))
+
+                narr_end = delay_sec + narr_dur
+                delay_ms = int(round(delay_sec * 1000))
+                speech_windows.append((t_cursor + delay_sec, t_cursor + narr_end))
+
+                duck_db = SFX_DUCK_DB.get(s_num, 0.0)
+                if duck_db < 0.0:
+                    duck_end = min(out_dur - 0.10, narr_end + 0.25)
+                    nat_post_filters.append(f"volume={duck_db}dB:enable='between(t,{delay_sec:.3f},{duck_end:.3f})':eval=frame")
+                nat_post_filters.extend(build_nat_edge_filters(s_num, out_dur))
+
+                nat_post = ",".join(nat_post_filters) if nat_post_filters else "anull"
+                filter_complex = (
+                    f"{nat_graph}"
+                    f"[nat0]{nat_post}[nat];"
+                    f"[1:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo,"
+                    f"adelay={delay_ms}|{delay_ms},apad[narr];"
+                    f"[nat][narr]amix=inputs=2:duration=first:normalize=0,{tail_af.format(samples=target_samples)}[aout]"
+                )
+                subprocess.run(
+                    [
+                        FFMPEG_BIN, "-y", "-v", "error", "-i", str(src_mp4), "-i", str(narr_wav),
+                        "-filter_complex", filter_complex, "-map", "[aout]",
+                        "-vn", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(aseg),
+                    ],
+                    check=True,
+                )
+                print(
+                    f"S{s_num:02d} [{pos_label}]: dur={out_dur:5.2f}s (st={stretch:.2f}x) | "
+                    f"narr={narr_dur:4.2f}s ({tempo:.2f}x) [{delay_sec:5.2f}->{narr_end:5.2f}] | margin={margin:4.2f}s",
+                    flush=True,
+                )
+
+            with wave.open(str(aseg), "rb") as wf:
+                if wf.getnframes() != target_samples:
+                    raise RuntimeError(f"Scene {s_num:02d} audio samples {wf.getnframes()} != {target_samples}")
+
+            scene_bounds[s_num] = (t_cursor, t_cursor + out_dur)
+            timecode_lines.append(
+                f"S{s_num:02d} | {'Extend' if is_ext else 'Base':6s} | {t_cursor:7.3f}s -> {t_cursor + out_dur:7.3f}s ({out_dur:.3f}s)"
+            )
+            t_cursor += out_dur
+            vsegs.append(vseg)
+            asegs.append(aseg)
+
+        TIMECODES_TXT.write_text("\n".join(timecode_lines) + "\n", encoding="utf-8")
+        AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+        SPEECH_WINDOWS_TXT.write_text(
+            "".join(f"{a:.3f} {b:.3f}\n" for a, b in sorted(speech_windows)),
+            encoding="utf-8",
+        )
+
+        video_only_mp4 = work_dir / "video_only.mp4"
+        vconcat_txt = work_dir / "vconcat.txt"
+        vconcat_txt.write_text("".join(f"file '{v}'\n" for v in vsegs), encoding="utf-8")
+        subprocess.run(
+            [FFMPEG_BIN, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(vconcat_txt), "-c:v", "copy", str(video_only_mp4)],
+            check=True,
+        )
+
+        dry_raw_concat_wav = work_dir / "dry_raw_concat.wav"
+        total_audio_samples = concat_pcm_wavs(asegs, dry_raw_concat_wav)
+        total_video_frames = probe_nb_frames(video_only_mp4)
+        if total_audio_samples != total_video_frames * SAMPLES_PER_FRAME:
+            raise RuntimeError(
+                f"Master sample mismatch: audio={total_audio_samples} != video={total_video_frames * SAMPLES_PER_FRAME}"
+            )
+
+        dry_norm_wav = work_dir / "dry_norm.wav"
+        normalize_master_audio(dry_raw_concat_wav, dry_norm_wav, total_audio_samples)
+        subprocess.run(
+            [
+                FFMPEG_BIN, "-y", "-v", "error", "-i", str(video_only_mp4), "-i", str(dry_norm_wav),
+                "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", str(FINAL_DRY_MP4),
+            ],
+            check=True,
+        )
+        total_dur = total_video_frames / FPS
+        mb = FINAL_DRY_MP4.stat().st_size / (1024 * 1024)
+        print(f"Wrote {FINAL_DRY_MP4} ({total_dur:.2f}s, {total_video_frames}f, {mb:.2f} MB)", flush=True)
+
+        mix_bgm_onto_video(
+            video_only_mp4,
+            dry_norm_wav,
+            FINAL_BGM_MP4,
+            scene_bounds,
+            speech_windows,
+            work_dir,
+            total_audio_samples,
+        )
+        bgm_mb = FINAL_BGM_MP4.stat().st_size / (1024 * 1024)
+        print(f"Wrote {FINAL_BGM_MP4} ({total_dur:.2f}s, {total_video_frames}f, {bgm_mb:.2f} MB)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

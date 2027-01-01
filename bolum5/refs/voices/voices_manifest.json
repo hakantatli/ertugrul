@@ -1,0 +1,116 @@
+{
+  "provider": "gemini-tts",
+  "narrator": {
+    "provider": "gemini-tts",
+    "voice": "Orus",
+    "model": "gemini-3.8-flash-tts",
+    "fallback_model": "gemini-3.8-flash-lite-tts"
+  },
+  "speakers": {
+    "Ertuğrul": {
+      "key": "ertugrul_fierce",
+      "voice": "Schedar",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_ertugrul_fierce.wav"
+    },
+    "Süleyman Şah": {
+      "key": "suleyman_sah_commanding",
+      "voice": "Charon",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_suleyman_sah_commanding.wav"
+    },
+    "Hayme Ana": {
+      "key": "hayme_ana_commanding",
+      "voice": "Gacrux",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_hayme_ana_commanding.wav"
+    },
+    "Gündoğdu": {
+      "key": "gundogdu_bitter",
+      "voice": "Iapetus",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_gundogdu_bitter.wav"
+    },
+    "Kurdoğlu": {
+      "key": "kurdoglu_commanding",
+      "voice": "Umbriel",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_kurdoglu_commanding.wav"
+    },
+    "Halime": {
+      "key": "halime_tender",
+      "voice": "Aoede",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_halime_tender.wav"
+    },
+    "Selcan": {
+      "key": "selcan_urgent",
+      "voice": "Kore",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_selcan_urgent.wav"
+    },
+    "Turgut Alp": {
+      "key": "turgut_alp_warm",
+      "voice": "Fenrir",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_turgut_alp_warm.wav"
+    },
+    "Bamsı": {
+      "key": "bamsi_jovial",
+      "voice": "Puck",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_bamsi_jovial.wav"
+    },
+    "Doğan Alp": {
+      "key": "dogan_fierce",
+      "voice": "Algenib",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_dogan_fierce.wav"
+    },
+    "Deli Demir": {
+      "key": "deli_demir_grave",
+      "voice": "Umbriel",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_deli_demir_grave.wav"
+    },
+    "Gökçe": {
+      "key": "gokce_sorrowful",
+      "voice": "Leda",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_gokce_sorrowful.wav"
+    },
+    "Akçakoca": {
+      "key": "akcakoca_grave",
+      "voice": "Alnilam",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_akcakoca_grave.wav"
+    },
+    "Şehzade Numan": {
+      "key": "sehzade_numan_urgent",
+      "voice": "Enceladus",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_sehzade_numan_urgent.wav"
+    },
+    "Emir El Aziz": {
+      "key": "emir_commanding",
+      "voice": "Achird",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_emir_commanding.wav"
+    },
+    "Atabey Şahabettin": {
+      "key": "atabey_sahabettin_grave",
+      "voice": "Algieba",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_atabey_sahabettin_grave.wav"
+    },
+    "İbn-i Arabi": {
+      "key": "ibni_arabi_serene",
+      "voice": "Zubenelgenubi",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_ibni_arabi_serene.wav"
+    },
+    "Titus": {
+      "key": "titus_vengeful",
+      "voice": "Rasalgethi",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_titus_vengeful.wav"
+    },
+    "Üstad Petruccio": {
+      "key": "ustad_petruccio_sinister",
+      "voice": "Sadaltager",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_ustad_petruccio_sinister.wav"
+    },
+    "Claudius": {
+      "key": "claudius_anguished",
+      "voice": "Sadachbia",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_claudius_anguished.wav"
+    },
+    "Elenora": {
+      "key": "elenora_tearful",
+      "voice": "Zephyr",
+      "wav": "/Users/hakantatli/Video/bolum5/refs/voices/voice_elenora_tearful.wav"
+    }
+  }
+}

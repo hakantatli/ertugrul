@@ -1,0 +1,36 @@
+# The Founding Cut — 9. Bölüm Orus Belgesel Dış Ses Metni (4 Blok: 7+6+6+7)
+# DOC_CUE_PREFIX = "Speak in a deep, warm, calm, authoritative Turkish historical documentary narrator tone, with measured gravitas, rich baritone resonance, and deliberate cinematic documentary pacing: "
+
+## Blok 1
+[S00] Halep Sarayı'nda demir çember kapanmıştı. Ama Ertuğrul'un aklında bambaşka bir oyun vardı.
+[S01] Gün doğarken Halep sokakları sessizdi. Ertuğrul bilerek Nasır'ın kapanına yürümüştü.
+[S04] Bamsı ile Doğan, yalancı şahit Esma'yı kilim içine saklayıp saraydan çıkarmaya hazırlandı.
+[S07] Aynı saatlerde Deli Demir, Aykız ile Gökçe'yi güvenle dergaha ulaştırdı.
+[S09] Acı haber dergahın taş duvarlarında yankılandı. Aykız sessizce gözyaşlarına boğuldu.
+[S10] Amanos dağlarındaki Tapınak kalesinde ise Afşin Bey gölge gibi dolaşıyordu.
+[S14] Küçük şehzade Yiğit gururla direnirken, İzadora Turgut'un hücresine indi.
+
+## Blok 2
+[S17] Karlı dağ geçidinde Süleyman Şah, Halep'ten gelecek tek bir haberi bekliyordu.
+[S21] Halep Sarayı'nın soğuk zindanlarında ise Ertuğrul'u ağır bir pazarlık bekliyordu.
+[S24] Sarayın üst odasında El-Aziz, Halime'ye müjde sandığı kara haberi getirdi.
+[S26] Ertuğrul'un esir düştüğünü duyan Halime'nin yüreğine kor gibi bir ateş düştü.
+[S27] Şehrin gizli hanında ise Atabey Şahabettin, yalancı şahit Esma'yı karşısına aldı.
+[S32] İbn-i Arabi Hazreti İbrahim kıssasıyla acılı yüreklere yeniden sabır ve umut ekti.
+
+## Blok 3
+[S34] Zindana inen Titus, Ertuğrul'un karşısında zaferini kutladığını sandı.
+[S36] Akşam çökerken Nasır'ın birlikleri hanın etrafındaki bütün sokakları kuşattı.
+[S38] Doğan Atabey'i koruyup çıkarken, sadık yiğitler canı pahasına geçidi tuttu.
+[S39] Saray içindeki gizli bir dost kapıyı açınca, Ertuğrul gölge gibi karanlığa süzüldü.
+[S40] Koridorda önünü kesen muhafızları yararak Nasır'ın odasına doğru ilerledi.
+[S44] Çanlar çalıp muhafızlar koşuşurken, prenses Leyla Ertuğrul'u gizli odasına çekti.
+
+## Blok 4
+[S46] Nasır bütün saray kapılarını kilitledi. Ertuğrul'un kaçışını El-Aziz'den gizledi.
+[S50] Gündoğdu öfkeyle Selcan'ı susturdu. Oba hem kışı hem de ihaneti göğüslüyordu.
+[S51] Ertesi gün Süleyman Şah, eğilmeyen başıyla doğruca Halep taht salonuna yürüdü.
+[S55] Kayılar yeni yurtlarına otağlarını kurdu. Atabey Şahabettin güvenle obaya sığındı.
+[S57] Saraydaki gizli odada Ertuğrul ile Halime'nin gözleri uzun bir hasretle buluştu.
+[S59] Dadı'nın getirdiği haber sarayı sarstı. El-Aziz öfkeyle Leyla'nın odasına yürüdü.
+[S62] Koçbaşı kapıya inerken, Halep Sarayı'nda artık hiçbir şey eskisi gibi kalmayacaktı.

@@ -1,0 +1,81 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Orus",
+  "cue_prefix": "Speak in a deep, warm, calm, authoritative Turkish historical documentary narrator tone, with measured gravitas, rich baritone resonance, and deliberate cinematic documentary pacing: ",
+  "blocks": [
+    {
+      "name": "block_b9_01_doc",
+      "scenes": [
+        0,
+        1,
+        4,
+        7,
+        9,
+        10,
+        14
+      ]
+    },
+    {
+      "name": "block_b9_02_doc",
+      "scenes": [
+        17,
+        21,
+        24,
+        26,
+        27,
+        32
+      ]
+    },
+    {
+      "name": "block_b9_03_doc",
+      "scenes": [
+        34,
+        36,
+        38,
+        39,
+        40,
+        44
+      ]
+    },
+    {
+      "name": "block_b9_04_doc",
+      "scenes": [
+        46,
+        50,
+        51,
+        55,
+        57,
+        59,
+        62
+      ]
+    }
+  ],
+  "lines": {
+    "0": "Halep Sarayı'nda demir çember kapanmıştı. Ama Ertuğrul'un aklında bambaşka bir oyun vardı.",
+    "1": "Gün doğarken Halep sokakları sessizdi. Ertuğrul bilerek Nasır'ın kapanına yürümüştü.",
+    "4": "Bamsı ile Doğan, yalancı şahit Esma'yı kilim içine saklayıp saraydan çıkarmaya hazırlandı.",
+    "7": "Aynı saatlerde Deli Demir, Aykız ile Gökçe'yi güvenle dergaha ulaştırdı.",
+    "9": "Acı haber dergahın taş duvarlarında yankılandı. Aykız sessizce gözyaşlarına boğuldu.",
+    "10": "Amanos dağlarındaki Tapınak kalesinde ise Afşin Bey gölge gibi dolaşıyordu.",
+    "14": "Küçük şehzade Yiğit gururla direnirken, İzadora Turgut'un hücresine indi.",
+    "17": "Karlı dağ geçidinde Süleyman Şah, Halep'ten gelecek tek bir haberi bekliyordu.",
+    "21": "Halep Sarayı'nın soğuk zindanlarında ise Ertuğrul'u ağır bir pazarlık bekliyordu.",
+    "24": "Sarayın üst odasında El-Aziz, Halime'ye müjde sandığı kara haberi getirdi.",
+    "26": "Ertuğrul'un esir düştüğünü duyan Halime'nin yüreğine kor gibi bir ateş düştü.",
+    "27": "Şehrin gizli hanında ise Atabey Şahabettin, yalancı şahit Esma'yı karşısına aldı.",
+    "32": "İbn-i Arabi Hazreti İbrahim kıssasıyla acılı yüreklere yeniden sabır ve umut ekti.",
+    "34": "Zindana inen Titus, Ertuğrul'un karşısında zaferini kutladığını sandı.",
+    "36": "Akşam çökerken Nasır'ın birlikleri hanın etrafındaki bütün sokakları kuşattı.",
+    "38": "Doğan Atabey'i koruyup çıkarken, sadık yiğitler canı pahasına geçidi tuttu.",
+    "39": "Saray içindeki gizli bir dost kapıyı açınca, Ertuğrul gölge gibi karanlığa süzüldü.",
+    "40": "Koridorda önünü kesen muhafızları yararak Nasır'ın odasına doğru ilerledi.",
+    "44": "Çanlar çalıp muhafızlar koşuşurken, prenses Leyla Ertuğrul'u gizli odasına çekti.",
+    "46": "Nasır bütün saray kapılarını kilitledi. Ertuğrul'un kaçışını El-Aziz'den gizledi.",
+    "50": "Gündoğdu öfkeyle Selcan'ı susturdu. Oba hem kışı hem de ihaneti göğüslüyordu.",
+    "51": "Ertesi gün Süleyman Şah, eğilmeyen başıyla doğruca Halep taht salonuna yürüdü.",
+    "55": "Kayılar yeni yurtlarına otağlarını kurdu. Atabey Şahabettin güvenle obaya sığındı.",
+    "57": "Saraydaki gizli odada Ertuğrul ile Halime'nin gözleri uzun bir hasretle buluştu.",
+    "59": "Dadı'nın getirdiği haber sarayı sarstı. El-Aziz öfkeyle Leyla'nın odasına yürüdü.",
+    "62": "Koçbaşı kapıya inerken, Halep Sarayı'nda artık hiçbir şey eskisi gibi kalmayacaktı."
+  }
+}

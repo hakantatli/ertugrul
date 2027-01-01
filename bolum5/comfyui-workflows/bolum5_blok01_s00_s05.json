@@ -1,0 +1,6476 @@
+{
+  "id": "ae750d76-1e18-4ce1-99b1-9bd339ba2a25",
+  "revision": 0,
+  "last_node_id": 108,
+  "last_link_id": 164,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "title": "MiniMax H3 Ref2VA UNET"
+    },
+    {
+      "id": 2,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        40,
+        185
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors",
+        1.0
+      ],
+      "title": "Turbo-Fusion 8-Step LoRA"
+    },
+    {
+      "id": 3,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        40,
+        310
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9,
+            10,
+            36,
+            37,
+            68,
+            69,
+            95,
+            96,
+            122,
+            123,
+            147,
+            148
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12.0,
+        3.0
+      ],
+      "title": "Sigma Shift (12.0 / 3.0)"
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        435
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3,
+            27,
+            54,
+            86,
+            113,
+            140
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "title": "Qwen3-VL CLIP"
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        585
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            4,
+            18,
+            28,
+            45,
+            55,
+            66,
+            77,
+            87,
+            104,
+            114,
+            131,
+            141,
+            156
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "title": "MiniMax H3 Video VAE"
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        685
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            5,
+            20,
+            29,
+            47,
+            56,
+            79,
+            88,
+            106,
+            115,
+            133,
+            142,
+            158
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "title": "MiniMax H3 Audio VAE"
+    },
+    {
+      "id": 7,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        40,
+        785
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            21,
+            48,
+            80,
+            107,
+            134,
+            159
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x2.pth"
+      ],
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 8,
+      "type": "KSamplerSelect",
+      "pos": [
+        40,
+        885
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            14,
+            41,
+            73,
+            100,
+            127,
+            152
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "title": "Sampler (euler)"
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        990
+      ],
+      "size": [
+        360,
+        440
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## Bolum 5 — Blok 1 (S00 - S05)\n\nModel zinciri: `minimax_h3_ref2va_pruned_int8_convrot` + `Turbo-Fusion 8-step` + `SigmaShift(12, 3)` + `RealESRGAN_x2 (1280x720 @ 24fps)`.\n\n### Sahneler\n- **S00** (11s / 277f) | (Sessiz/Aksiyon)\n- **S01** (11s / 277f) | Gündoğdu\n- **S02** (11s / 277f [Extend <- S01]) | Kurdoğlu\n- **S03** (12s / 294f) | Gündoğdu\n- **S04** (11s / 277f) | Selcan\n- **S05** (11s / 277f) | Kurdoğlu\n\n### Kullanim Notu\n- Tek bir sahneyi yeniden uretmek icin diger sahne gruplarini sag tik > **Bypass Group Nodes** yapabilirsiniz.\n- `Extend` sahneleri ebeveyn sahnenin son karesini `ImageFromBatch` ile otomatik alir; parent grup aktif kalmalidir.\n- Tum karakter ve mekan referanslari (`b5_ref_*`, `b5_voice_*`) sunucuda hazirdir."
+      ],
+      "title": "Blok Notu"
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        60
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_kayi_obasi.png",
+        "image"
+      ],
+      "title": "Mekan: Kayı Obası (Mekan)"
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        205
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Kurdoğlu"
+    },
+    {
+      "id": 12,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        350
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_body.png",
+        "image"
+      ],
+      "title": "Govde: Kurdoğlu"
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        60
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 5,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 6,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 7,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 8,
+          "label": "ref_image_2",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: <Picture 1> defines the 16:9 historical filming environment (the snow-covered 13th-century Kayi nomadic camp with wooden palisade gates, black felt yurts, and dark-blue IYI tribal banners). S1 (Kurdoglu: scheming 55-year-old bearded tribal elder with weathered shrewd eyes, grey-streaked beard, heavy dark grey fur robe) uses face identity from <Picture 2> and costume from <Picture 3>. [Shot 1] 16:9 widescreen composition, 11-second tense silent midnight infiltration outside the snow-covered Kayi camp yurts lit by flaring orange torches and cold blue winter moonlight: gripping his sword hilt under a heavy dark fur robe at center-left, scheming elder S1 signals unseen armed tribal guards behind him toward the illuminated guest yurt entrance as cold snow swirls through the night air. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Authentic natural ambient sound effects and physical foley matching the scene.\nnon_diegetic_music: None.",
+        864,
+        480,
+        277,
+        "match"
+      ],
+      "title": "S00 Ref2Video (277f)"
+    },
+    {
+      "id": 14,
+      "type": "RandomNoise",
+      "pos": [
+        1350,
+        60
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502600,
+        "fixed"
+      ],
+      "title": "Seed 502600"
+    },
+    {
+      "id": 15,
+      "type": "BasicScheduler",
+      "pos": [
+        1350,
+        185
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 16,
+      "type": "BasicGuider",
+      "pos": [
+        1350,
+        335
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 17,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1350,
+        445
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 12
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 13
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 14
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 15
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            17,
+            19
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 18,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        60
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 19,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1680,
+        180
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 19
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 20,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1950,
+        60
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 21
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 21,
+      "type": "ImageScale",
+      "pos": [
+        1950,
+        175
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 22,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        60
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 25,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 23,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        275
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s00",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s00"
+    },
+    {
+      "id": 24,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        860
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_toy_cadiri.png",
+        "image"
+      ],
+      "title": "Mekan: Toy Çadırı (Mekan)"
+    },
+    {
+      "id": 25,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        1025
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Gündoğdu Bey"
+    },
+    {
+      "id": 26,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        860
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_body.png",
+        "image"
+      ],
+      "title": "Govde: Gündoğdu Bey"
+    },
+    {
+      "id": 27,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        1025
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Kurdoğlu"
+    },
+    {
+      "id": 28,
+      "type": "LoadImage",
+      "pos": [
+        810,
+        860
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            34
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_body.png",
+        "image"
+      ],
+      "title": "Govde: Kurdoğlu"
+    },
+    {
+      "id": 29,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        1380
+      ],
+      "size": [
+        280,
+        96
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "b5_voice_gundogdu_bitter.wav"
+      ],
+      "title": "Ses: Gündoğdu"
+    },
+    {
+      "id": 30,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        860
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 27
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 28,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 29,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 30,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 31,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 32,
+          "label": "ref_image_2",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_3",
+          "type": "IMAGE",
+          "link": 33,
+          "label": "ref_image_3",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_4",
+          "type": "IMAGE",
+          "link": 34,
+          "label": "ref_image_4",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 35,
+          "label": "ref_audio_0",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            38
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            43
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: <Picture 1> defines the 16:9 historical filming environment (the grand octagonal council yurt (Toy Cadiri) interior with carved cedar wood lattice walls, heavy timber pillars, crimson-navy Anatolian kilim carpets, circular stone-rimmed hearth fire pit at center, and brass oil lamps). S1 (Gundogdu Bey: 32-year-old Turkic nobleman with neat dark beard, thick wolf-fur collared dark brown embroidered leather coat) uses face identity from <Picture 2>, costume from <Picture 3>, and voice timbre from <Audio 1>. S2 (Kurdoglu: scheming 55-year-old bearded tribal elder with weathered shrewd eyes, grey-streaked beard, heavy dark grey fur robe) uses face identity from <Picture 4> and costume from <Picture 5>. [Shot 1] 16:9 widescreen composition, 11-second sharp midnight confrontation inside the dimly warm hearth-lit yurt: seated calmly near the wooden table at center-right with cold sarcastic composure, S1 turns his gaze toward startled elder S2 standing stiffly near the parted doorway curtain on the left in heavy dark fur robes. S1 asks sharply with icy biting sarcasm in Turkish using the voice timbre of <Audio 1>: <d>[Turkish] Hoş geldin emmi; gece vakti çadır basıp şehzade mi kaçıracaksın? </d> S1 closes his lips firmly and holds a cold watchful stare in silence. S2 remains a calm, composed, and quiet observer throughout the shot. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Faint crackling hearth embers inside a quiet dim yurt.\nnon_diegetic_music: None.",
+        864,
+        480,
+        277,
+        "match"
+      ],
+      "title": "S01 Ref2Video (277f)"
+    },
+    {
+      "id": 31,
+      "type": "RandomNoise",
+      "pos": [
+        1350,
+        860
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502617,
+        "fixed"
+      ],
+      "title": "Seed 502617"
+    },
+    {
+      "id": 32,
+      "type": "BasicScheduler",
+      "pos": [
+        1350,
+        985
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 33,
+      "type": "BasicGuider",
+      "pos": [
+        1350,
+        1135
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 37
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            40
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 34,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1350,
+        1245
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 39
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 40
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 41
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 42
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            44,
+            46
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 35,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        860
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 44
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            49,
+            63
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 36,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1680,
+        980
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 46
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 37,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1950,
+        860
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 48
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            50
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 38,
+      "type": "ImageScale",
+      "pos": [
+        1950,
+        975
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            51
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 39,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        860
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 52,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            53
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 40,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        1075
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s01",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s01"
+    },
+    {
+      "id": 41,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        1660
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            57
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_toy_cadiri.png",
+        "image"
+      ],
+      "title": "Mekan: Toy Çadırı (Mekan)"
+    },
+    {
+      "id": 42,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        1825
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            58
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Kurdoğlu"
+    },
+    {
+      "id": 43,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        1660
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            59
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_body.png",
+        "image"
+      ],
+      "title": "Govde: Kurdoğlu"
+    },
+    {
+      "id": 44,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        1825
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            60
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Gündoğdu Bey"
+    },
+    {
+      "id": 45,
+      "type": "LoadImage",
+      "pos": [
+        810,
+        1660
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            61
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_body.png",
+        "image"
+      ],
+      "title": "Govde: Gündoğdu Bey"
+    },
+    {
+      "id": 46,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        2180
+      ],
+      "size": [
+        280,
+        96
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            62
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "b5_voice_kurdoglu_commanding.wav"
+      ],
+      "title": "Ses: Kurdoğlu"
+    },
+    {
+      "id": 47,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        1660
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 54
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 55,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 56,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 57,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 58,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 59,
+          "label": "ref_image_2",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_3",
+          "type": "IMAGE",
+          "link": 60,
+          "label": "ref_image_3",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_4",
+          "type": "IMAGE",
+          "link": 61,
+          "label": "ref_image_4",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 62,
+          "label": "ref_audio_0",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            64
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            65,
+            75
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: For the target video, at 0.00 seconds into the target video, the anchored opening guide frame continues seamlessly in one continuous shot. <Picture 1> defines the 16:9 historical filming environment (the grand octagonal council yurt (Toy Cadiri) interior with carved cedar wood lattice walls, heavy timber pillars, crimson-navy Anatolian kilim carpets, circular stone-rimmed hearth fire pit at center, and brass oil lamps). S1 (Kurdoglu: scheming 55-year-old bearded tribal elder with weathered shrewd eyes, grey-streaked beard, heavy dark grey fur robe) uses face identity from <Picture 2>, costume from <Picture 3>, and voice timbre from <Audio 1>. S2 (Gundogdu Bey: 32-year-old Turkic nobleman with neat dark beard, thick wolf-fur collared dark brown embroidered leather coat) uses face identity from <Picture 4> and costume from <Picture 5>. [Shot 1] 16:9 widescreen composition, 11-second taut low-key verbal standoff continuing inside the hearth-lit yurt: standing stiffly near the doorway on the left with narrowed calculating eyes, bearded elder S1 leans slightly forward speaking in biting defiant defense while S2 watches steadily from center-right without blinking. S1 snaps sharply with defensive shrewd defiance in Turkish using the voice timbre of <Audio 1>: <d>[Turkish] Aklına bu kuşkuyu kim soktuysa, git hesabını ondan sor Gündoğdu! </d> S1 shuts his mouth firmly and glares across the dim yurt in silence. S2 remains a calm, composed, and quiet observer throughout the shot. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Quiet dim wooden council yurt interior tone.\nnon_diegetic_music: None.",
+        864,
+        480,
+        277,
+        "match"
+      ],
+      "title": "S02 Ref2Video (277f)"
+    },
+    {
+      "id": 48,
+      "type": "ImageFromBatch",
+      "pos": [
+        1350,
+        1660
+      ],
+      "size": [
+        260,
+        106
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            67
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        276,
+        1
+      ],
+      "title": "S01 Son Kare (276)"
+    },
+    {
+      "id": 49,
+      "type": "MiniMaxH3AddGuide",
+      "pos": [
+        1350,
+        1810
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 64
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 65
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 66,
+          "shape": 7
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 67,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            70
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3AddGuide"
+      },
+      "widgets_values": [
+        0
+      ],
+      "title": "Add Guide (S01 -> S02)"
+    },
+    {
+      "id": 50,
+      "type": "RandomNoise",
+      "pos": [
+        1660,
+        1660
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            71
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502634,
+        "fixed"
+      ],
+      "title": "Seed 502634"
+    },
+    {
+      "id": 51,
+      "type": "BasicScheduler",
+      "pos": [
+        1660,
+        1785
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            74
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 52,
+      "type": "BasicGuider",
+      "pos": [
+        1660,
+        1935
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 69
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 70
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            72
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 53,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1660,
+        2045
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 71
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 72
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 73
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 74
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 75
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            76,
+            78
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 54,
+      "type": "VAEDecode",
+      "pos": [
+        1990,
+        1660
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 76
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 77
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            81
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 55,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1990,
+        1780
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 78
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 79
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            84
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 56,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        2260,
+        1660
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 80
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 81
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            82
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 57,
+      "type": "ImageScale",
+      "pos": [
+        2260,
+        1775
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 82
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            83
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 58,
+      "type": "CreateVideo",
+      "pos": [
+        2570,
+        1660
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 83
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 84,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            85
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 59,
+      "type": "SaveVideo",
+      "pos": [
+        2570,
+        1875
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s02",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s02"
+    },
+    {
+      "id": 60,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        2460
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            89
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_kayi_obasi.png",
+        "image"
+      ],
+      "title": "Mekan: Kayı Obası (Mekan)"
+    },
+    {
+      "id": 61,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        2625
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            90
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Gündoğdu Bey"
+    },
+    {
+      "id": 62,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        2460
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            91
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_body.png",
+        "image"
+      ],
+      "title": "Govde: Gündoğdu Bey"
+    },
+    {
+      "id": 63,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        2625
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            92
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_ertugrul_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Ertuğrul Bey"
+    },
+    {
+      "id": 64,
+      "type": "LoadImage",
+      "pos": [
+        810,
+        2460
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            93
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_ertugrul_body.png",
+        "image"
+      ],
+      "title": "Govde: Ertuğrul Bey"
+    },
+    {
+      "id": 65,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        2980
+      ],
+      "size": [
+        280,
+        96
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            94
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "b5_voice_gundogdu_firm.wav"
+      ],
+      "title": "Ses: Gündoğdu"
+    },
+    {
+      "id": 66,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        2460
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 86
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 87,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 88,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 89,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 90,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 91,
+          "label": "ref_image_2",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_3",
+          "type": "IMAGE",
+          "link": 92,
+          "label": "ref_image_3",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_4",
+          "type": "IMAGE",
+          "link": 93,
+          "label": "ref_image_4",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 94,
+          "label": "ref_audio_0",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            97
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            102
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: <Picture 1> defines the 16:9 historical filming environment (the snow-covered 13th-century Kayi nomadic camp with wooden palisade gates, black felt yurts, and dark-blue IYI tribal banners). S1 (Gundogdu Bey: 32-year-old Turkic nobleman with neat dark beard, thick wolf-fur collared dark brown embroidered leather coat) uses face identity from <Picture 2>, costume from <Picture 3>, and voice timbre from <Audio 1>. S2 (Ertugrul: resolute 30-year-old Turkic warrior with dark wavy shoulder-length hair, trimmed black beard, dark navy inner tunic, brown leather chest vest with heavy dark fur trim, studded leather bracers, curved sword) uses face identity from <Picture 4> and costume from <Picture 5>. [Shot 1] 16:9 widescreen composition, 12-second crisp dawn farewell medium two-shot near the snow-dusted timber camp gate under pale blue winter light: standing resolutely on the left in wolf-fur collared coat, S1 places the sealed Halep parchment scroll firmly into the armored hands of younger brother S2 on the right beside saddled horses. S1 speaks clearly with firm brotherly trust in Turkish using the voice timbre of <Audio 1>: <d>[Turkish] Berat da şehzadeler de sana emanet kardeşim; yolun açık olsun. </d> S1 closes his lips steadily gripping S2's forearm in silence. S2 remains a calm, composed, and quiet observer throughout the shot. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Crisp winter dawn wind and faint horse snort at camp gate.\nnon_diegetic_music: None.",
+        864,
+        480,
+        294,
+        "match"
+      ],
+      "title": "S03 Ref2Video (294f)"
+    },
+    {
+      "id": 67,
+      "type": "RandomNoise",
+      "pos": [
+        1350,
+        2460
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            98
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502651,
+        "fixed"
+      ],
+      "title": "Seed 502651"
+    },
+    {
+      "id": 68,
+      "type": "BasicScheduler",
+      "pos": [
+        1350,
+        2585
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 95
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            101
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 69,
+      "type": "BasicGuider",
+      "pos": [
+        1350,
+        2735
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 96
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 97
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            99
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 70,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1350,
+        2845
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 98
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 99
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 100
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 101
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 102
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            103,
+            105
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 71,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        2460
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 103
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            108
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 72,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1680,
+        2580
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 105
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            111
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 73,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1950,
+        2460
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 107
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            109
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 74,
+      "type": "ImageScale",
+      "pos": [
+        1950,
+        2575
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 109
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            110
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 75,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        2460
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 110
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 111,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            112
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 76,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        2675
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 112
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s03",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s03"
+    },
+    {
+      "id": 77,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        3260
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 76,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            116
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_toy_cadiri.png",
+        "image"
+      ],
+      "title": "Mekan: Toy Çadırı (Mekan)"
+    },
+    {
+      "id": 78,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        3425
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 77,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            117
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_selcan_hatun_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Selcan Hatun"
+    },
+    {
+      "id": 79,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        3260
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 78,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            118
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_selcan_hatun_body.png",
+        "image"
+      ],
+      "title": "Govde: Selcan Hatun"
+    },
+    {
+      "id": 80,
+      "type": "LoadImage",
+      "pos": [
+        655,
+        3425
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            119
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Gündoğdu Bey"
+    },
+    {
+      "id": 81,
+      "type": "LoadImage",
+      "pos": [
+        810,
+        3260
+      ],
+      "size": [
+        145,
+        145
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            120
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_gundogdu_bey_body.png",
+        "image"
+      ],
+      "title": "Govde: Gündoğdu Bey"
+    },
+    {
+      "id": 82,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        3780
+      ],
+      "size": [
+        280,
+        96
+      ],
+      "flags": {},
+      "order": 81,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            121
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "b5_voice_selcan_urgent.wav"
+      ],
+      "title": "Ses: Selcan"
+    },
+    {
+      "id": 83,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        3260
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 113
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 114,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 115,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 116,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 117,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 118,
+          "label": "ref_image_2",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_3",
+          "type": "IMAGE",
+          "link": 119,
+          "label": "ref_image_3",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_4",
+          "type": "IMAGE",
+          "link": 120,
+          "label": "ref_image_4",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 121,
+          "label": "ref_audio_0",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            124
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            129
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: <Picture 1> defines the 16:9 historical filming environment (the grand octagonal council yurt (Toy Cadiri) interior with carved cedar wood lattice walls, heavy timber pillars, crimson-navy Anatolian kilim carpets, circular stone-rimmed hearth fire pit at center, and brass oil lamps). S1 (Selcan Hatun: proud late-20s Turkic noblewoman wearing ornate silver beaded headdress and dark blue-and-gold embroidered dress, intense watchful eyes) uses face identity from <Picture 2>, costume from <Picture 3>, and voice timbre from <Audio 1>. S2 (Gundogdu Bey: 32-year-old Turkic nobleman with neat dark beard, thick wolf-fur collared dark brown embroidered leather coat) uses face identity from <Picture 4> and costume from <Picture 5>. [Shot 1] 16:9 widescreen composition, 11-second intense intimate confrontation inside the warm firelit yurt: standing close on the left in ornate silver headdress with proud tear-glistening manipulative eyes, S1 places S2's large hand gently against her belly pleading fiercely while suspicious S2 stands rigid on the right. S1 pleads intensely with tear-glistening manipulative urgency in Turkish using the voice timbre of <Audio 1>: <d>[Turkish] Karnında evladını taşıyan, sana oğul verecek hatununa güvenmez misin? </d> S1 closes her lips firmly holding S2's gaze in tense silence. S2 remains a calm, composed, and quiet observer throughout the shot. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Warm crackling hearth embers inside a quiet wooden yurt.\nnon_diegetic_music: None.",
+        864,
+        480,
+        277,
+        "match"
+      ],
+      "title": "S04 Ref2Video (277f)"
+    },
+    {
+      "id": 84,
+      "type": "RandomNoise",
+      "pos": [
+        1350,
+        3260
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 83,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            125
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502668,
+        "fixed"
+      ],
+      "title": "Seed 502668"
+    },
+    {
+      "id": 85,
+      "type": "BasicScheduler",
+      "pos": [
+        1350,
+        3385
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 84,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 122
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            128
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 86,
+      "type": "BasicGuider",
+      "pos": [
+        1350,
+        3535
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 85,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 123
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            126
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 87,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1350,
+        3645
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 125
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 126
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 127
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 128
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 129
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            130,
+            132
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 88,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        3260
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 87,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 130
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 131
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            135
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 89,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1680,
+        3380
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 88,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 132
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 133
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            138
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 90,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1950,
+        3260
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 89,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 134
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 135
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            136
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 91,
+      "type": "ImageScale",
+      "pos": [
+        1950,
+        3375
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 90,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 136
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            137
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 92,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        3260
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 91,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 137
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 138,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            139
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 93,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        3475
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 92,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s04",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s04"
+    },
+    {
+      "id": 94,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        4060
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 93,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            143
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_loc_kayi_obasi.png",
+        "image"
+      ],
+      "title": "Mekan: Kayı Obası (Mekan)"
+    },
+    {
+      "id": 95,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        4205
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 94,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            144
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_portrait.png",
+        "image"
+      ],
+      "title": "Yuz: Kurdoğlu"
+    },
+    {
+      "id": 96,
+      "type": "LoadImage",
+      "pos": [
+        500,
+        4350
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 95,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            145
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "b5_ref_kurdoglu_body.png",
+        "image"
+      ],
+      "title": "Govde: Kurdoğlu"
+    },
+    {
+      "id": 97,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        4580
+      ],
+      "size": [
+        280,
+        96
+      ],
+      "flags": {},
+      "order": 96,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            146
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "b5_voice_kurdoglu_commanding.wav"
+      ],
+      "title": "Ses: Kurdoğlu"
+    },
+    {
+      "id": 98,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        830,
+        4060
+      ],
+      "size": [
+        480,
+        470
+      ],
+      "flags": {},
+      "order": 97,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 140
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 141,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 142,
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 143,
+          "label": "ref_image_0",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "IMAGE",
+          "link": 144,
+          "label": "ref_image_1",
+          "shape": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "IMAGE",
+          "link": 145,
+          "label": "ref_image_2",
+          "shape": 7
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 146,
+          "label": "ref_audio_0",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            149
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            154
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: <Picture 1> defines the 16:9 historical filming environment (the snow-covered 13th-century Kayi nomadic camp with wooden palisade gates, black felt yurts, and dark-blue IYI tribal banners). S1 (Kurdoglu: scheming 55-year-old bearded tribal elder with weathered shrewd eyes, grey-streaked beard, heavy dark grey fur robe) uses face identity from <Picture 2>, costume from <Picture 3>, and voice timbre from <Audio 1>. [Shot 1] 16:9 widescreen composition, 11-second bright overcast winter daylight medium-wide outdoor shot inside the snow-covered Kayi camp clearly showing wooden palisade fences, snow-topped black felt yurts, distant pine-covered snowy hills, and overcast grey winter sky filling the entire background behind S1 from the very first frame: standing outdoors beside the snowy timber palisade gate at center-left in his heavy dark fur cloak with furious ruthless eyes, scheming elder S1 extends his arm pointing firmly toward the snowy mountain road ordering mounted riders off-frame. S1 commands harshly with cold ruthless urgency in Turkish using the voice timbre of <Audio 1>: <d>[Turkish] Ertuğrul'un peşine düşün! Gerekirse kan dökmekten bile çekinmeyin! </d> S1 shuts his mouth tightly pointing toward the snowy mountain trail in silence. Photorealistic 35mm historical cinema film, natural lighting and true-to-life color balance, crisp skin and fabric textures.\noverall_soundscape: Cold winter wind whistling past timber palisade walls.\nnon_diegetic_music: None.",
+        864,
+        480,
+        277,
+        "match"
+      ],
+      "title": "S05 Ref2Video (277f)"
+    },
+    {
+      "id": 99,
+      "type": "RandomNoise",
+      "pos": [
+        1350,
+        4060
+      ],
+      "size": [
+        280,
+        82
+      ],
+      "flags": {},
+      "order": 98,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            150
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        502685,
+        "fixed"
+      ],
+      "title": "Seed 502685"
+    },
+    {
+      "id": 100,
+      "type": "BasicScheduler",
+      "pos": [
+        1350,
+        4185
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 99,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 147
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            153
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "title": "Scheduler (8 step)"
+    },
+    {
+      "id": 101,
+      "type": "BasicGuider",
+      "pos": [
+        1350,
+        4335
+      ],
+      "size": [
+        280,
+        66
+      ],
+      "flags": {},
+      "order": 100,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 148
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 149
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            151
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "title": "Basic Guider"
+    },
+    {
+      "id": 102,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1350,
+        4445
+      ],
+      "size": [
+        280,
+        130
+      ],
+      "flags": {},
+      "order": 101,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 150
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 151
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 152
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 153
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 154
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            155,
+            157
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "title": "Sampler"
+    },
+    {
+      "id": 103,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        4060
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 102,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 155
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 156
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            160
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Video VAE Decode"
+    },
+    {
+      "id": 104,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1680,
+        4180
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 103,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 157
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 158
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            163
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "title": "Audio VAE Decode"
+    },
+    {
+      "id": 105,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1950,
+        4060
+      ],
+      "size": [
+        260,
+        66
+      ],
+      "flags": {},
+      "order": 104,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 159
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 160
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            161
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN x2"
+    },
+    {
+      "id": 106,
+      "type": "ImageScale",
+      "pos": [
+        1950,
+        4175
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 105,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 161
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            162
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1280,
+        720,
+        "disabled"
+      ],
+      "title": "1280x720 Lanczos"
+    },
+    {
+      "id": 107,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        4060
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 106,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 162
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 163,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            164
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "CreateVideo (24fps)"
+    },
+    {
+      "id": 108,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        4275
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 107,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 164
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "video/b5_s05",
+        "auto",
+        "auto"
+      ],
+      "title": "Save b5_s05"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      4,
+      0,
+      13,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      5,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      5,
+      6,
+      0,
+      13,
+      2,
+      "VAE"
+    ],
+    [
+      6,
+      10,
+      0,
+      13,
+      3,
+      "IMAGE"
+    ],
+    [
+      7,
+      11,
+      0,
+      13,
+      4,
+      "IMAGE"
+    ],
+    [
+      8,
+      12,
+      0,
+      13,
+      5,
+      "IMAGE"
+    ],
+    [
+      9,
+      3,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      3,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      13,
+      0,
+      16,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      14,
+      0,
+      17,
+      0,
+      "NOISE"
+    ],
+    [
+      13,
+      16,
+      0,
+      17,
+      1,
+      "GUIDER"
+    ],
+    [
+      14,
+      8,
+      0,
+      17,
+      2,
+      "SAMPLER"
+    ],
+    [
+      15,
+      15,
+      0,
+      17,
+      3,
+      "SIGMAS"
+    ],
+    [
+      16,
+      13,
+      1,
+      17,
+      4,
+      "LATENT"
+    ],
+    [
+      17,
+      17,
+      0,
+      18,
+      0,
+      "LATENT"
+    ],
+    [
+      18,
+      5,
+      0,
+      18,
+      1,
+      "VAE"
+    ],
+    [
+      19,
+      17,
+      0,
+      19,
+      0,
+      "LATENT"
+    ],
+    [
+      20,
+      6,
+      0,
+      19,
+      1,
+      "VAE"
+    ],
+    [
+      21,
+      7,
+      0,
+      20,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      22,
+      18,
+      0,
+      20,
+      1,
+      "IMAGE"
+    ],
+    [
+      23,
+      20,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      21,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      19,
+      0,
+      22,
+      1,
+      "AUDIO"
+    ],
+    [
+      26,
+      22,
+      0,
+      23,
+      0,
+      "VIDEO"
+    ],
+    [
+      27,
+      4,
+      0,
+      30,
+      0,
+      "CLIP"
+    ],
+    [
+      28,
+      5,
+      0,
+      30,
+      1,
+      "VAE"
+    ],
+    [
+      29,
+      6,
+      0,
+      30,
+      2,
+      "VAE"
+    ],
+    [
+      30,
+      24,
+      0,
+      30,
+      3,
+      "IMAGE"
+    ],
+    [
+      31,
+      25,
+      0,
+      30,
+      4,
+      "IMAGE"
+    ],
+    [
+      32,
+      26,
+      0,
+      30,
+      5,
+      "IMAGE"
+    ],
+    [
+      33,
+      27,
+      0,
+      30,
+      6,
+      "IMAGE"
+    ],
+    [
+      34,
+      28,
+      0,
+      30,
+      7,
+      "IMAGE"
+    ],
+    [
+      35,
+      29,
+      0,
+      30,
+      8,
+      "AUDIO"
+    ],
+    [
+      36,
+      3,
+      0,
+      32,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      3,
+      0,
+      33,
+      0,
+      "MODEL"
+    ],
+    [
+      38,
+      30,
+      0,
+      33,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      39,
+      31,
+      0,
+      34,
+      0,
+      "NOISE"
+    ],
+    [
+      40,
+      33,
+      0,
+      34,
+      1,
+      "GUIDER"
+    ],
+    [
+      41,
+      8,
+      0,
+      34,
+      2,
+      "SAMPLER"
+    ],
+    [
+      42,
+      32,
+      0,
+      34,
+      3,
+      "SIGMAS"
+    ],
+    [
+      43,
+      30,
+      1,
+      34,
+      4,
+      "LATENT"
+    ],
+    [
+      44,
+      34,
+      0,
+      35,
+      0,
+      "LATENT"
+    ],
+    [
+      45,
+      5,
+      0,
+      35,
+      1,
+      "VAE"
+    ],
+    [
+      46,
+      34,
+      0,
+      36,
+      0,
+      "LATENT"
+    ],
+    [
+      47,
+      6,
+      0,
+      36,
+      1,
+      "VAE"
+    ],
+    [
+      48,
+      7,
+      0,
+      37,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      49,
+      35,
+      0,
+      37,
+      1,
+      "IMAGE"
+    ],
+    [
+      50,
+      37,
+      0,
+      38,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      38,
+      0,
+      39,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      36,
+      0,
+      39,
+      1,
+      "AUDIO"
+    ],
+    [
+      53,
+      39,
+      0,
+      40,
+      0,
+      "VIDEO"
+    ],
+    [
+      54,
+      4,
+      0,
+      47,
+      0,
+      "CLIP"
+    ],
+    [
+      55,
+      5,
+      0,
+      47,
+      1,
+      "VAE"
+    ],
+    [
+      56,
+      6,
+      0,
+      47,
+      2,
+      "VAE"
+    ],
+    [
+      57,
+      41,
+      0,
+      47,
+      3,
+      "IMAGE"
+    ],
+    [
+      58,
+      42,
+      0,
+      47,
+      4,
+      "IMAGE"
+    ],
+    [
+      59,
+      43,
+      0,
+      47,
+      5,
+      "IMAGE"
+    ],
+    [
+      60,
+      44,
+      0,
+      47,
+      6,
+      "IMAGE"
+    ],
+    [
+      61,
+      45,
+      0,
+      47,
+      7,
+      "IMAGE"
+    ],
+    [
+      62,
+      46,
+      0,
+      47,
+      8,
+      "AUDIO"
+    ],
+    [
+      63,
+      35,
+      0,
+      48,
+      0,
+      "IMAGE"
+    ],
+    [
+      64,
+      47,
+      0,
+      49,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      65,
+      47,
+      1,
+      49,
+      1,
+      "LATENT"
+    ],
+    [
+      66,
+      5,
+      0,
+      49,
+      2,
+      "VAE"
+    ],
+    [
+      67,
+      48,
+      0,
+      49,
+      3,
+      "IMAGE"
+    ],
+    [
+      68,
+      3,
+      0,
+      51,
+      0,
+      "MODEL"
+    ],
+    [
+      69,
+      3,
+      0,
+      52,
+      0,
+      "MODEL"
+    ],
+    [
+      70,
+      49,
+      0,
+      52,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      71,
+      50,
+      0,
+      53,
+      0,
+      "NOISE"
+    ],
+    [
+      72,
+      52,
+      0,
+      53,
+      1,
+      "GUIDER"
+    ],
+    [
+      73,
+      8,
+      0,
+      53,
+      2,
+      "SAMPLER"
+    ],
+    [
+      74,
+      51,
+      0,
+      53,
+      3,
+      "SIGMAS"
+    ],
+    [
+      75,
+      47,
+      1,
+      53,
+      4,
+      "LATENT"
+    ],
+    [
+      76,
+      53,
+      0,
+      54,
+      0,
+      "LATENT"
+    ],
+    [
+      77,
+      5,
+      0,
+      54,
+      1,
+      "VAE"
+    ],
+    [
+      78,
+      53,
+      0,
+      55,
+      0,
+      "LATENT"
+    ],
+    [
+      79,
+      6,
+      0,
+      55,
+      1,
+      "VAE"
+    ],
+    [
+      80,
+      7,
+      0,
+      56,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      81,
+      54,
+      0,
+      56,
+      1,
+      "IMAGE"
+    ],
+    [
+      82,
+      56,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      83,
+      57,
+      0,
+      58,
+      0,
+      "IMAGE"
+    ],
+    [
+      84,
+      55,
+      0,
+      58,
+      1,
+      "AUDIO"
+    ],
+    [
+      85,
+      58,
+      0,
+      59,
+      0,
+      "VIDEO"
+    ],
+    [
+      86,
+      4,
+      0,
+      66,
+      0,
+      "CLIP"
+    ],
+    [
+      87,
+      5,
+      0,
+      66,
+      1,
+      "VAE"
+    ],
+    [
+      88,
+      6,
+      0,
+      66,
+      2,
+      "VAE"
+    ],
+    [
+      89,
+      60,
+      0,
+      66,
+      3,
+      "IMAGE"
+    ],
+    [
+      90,
+      61,
+      0,
+      66,
+      4,
+      "IMAGE"
+    ],
+    [
+      91,
+      62,
+      0,
+      66,
+      5,
+      "IMAGE"
+    ],
+    [
+      92,
+      63,
+      0,
+      66,
+      6,
+      "IMAGE"
+    ],
+    [
+      93,
+      64,
+      0,
+      66,
+      7,
+      "IMAGE"
+    ],
+    [
+      94,
+      65,
+      0,
+      66,
+      8,
+      "AUDIO"
+    ],
+    [
+      95,
+      3,
+      0,
+      68,
+      0,
+      "MODEL"
+    ],
+    [
+      96,
+      3,
+      0,
+      69,
+      0,
+      "MODEL"
+    ],
+    [
+      97,
+      66,
+      0,
+      69,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      98,
+      67,
+      0,
+      70,
+      0,
+      "NOISE"
+    ],
+    [
+      99,
+      69,
+      0,
+      70,
+      1,
+      "GUIDER"
+    ],
+    [
+      100,
+      8,
+      0,
+      70,
+      2,
+      "SAMPLER"
+    ],
+    [
+      101,
+      68,
+      0,
+      70,
+      3,
+      "SIGMAS"
+    ],
+    [
+      102,
+      66,
+      1,
+      70,
+      4,
+      "LATENT"
+    ],
+    [
+      103,
+      70,
+      0,
+      71,
+      0,
+      "LATENT"
+    ],
+    [
+      104,
+      5,
+      0,
+      71,
+      1,
+      "VAE"
+    ],
+    [
+      105,
+      70,
+      0,
+      72,
+      0,
+      "LATENT"
+    ],
+    [
+      106,
+      6,
+      0,
+      72,
+      1,
+      "VAE"
+    ],
+    [
+      107,
+      7,
+      0,
+      73,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      108,
+      71,
+      0,
+      73,
+      1,
+      "IMAGE"
+    ],
+    [
+      109,
+      73,
+      0,
+      74,
+      0,
+      "IMAGE"
+    ],
+    [
+      110,
+      74,
+      0,
+      75,
+      0,
+      "IMAGE"
+    ],
+    [
+      111,
+      72,
+      0,
+      75,
+      1,
+      "AUDIO"
+    ],
+    [
+      112,
+      75,
+      0,
+      76,
+      0,
+      "VIDEO"
+    ],
+    [
+      113,
+      4,
+      0,
+      83,
+      0,
+      "CLIP"
+    ],
+    [
+      114,
+      5,
+      0,
+      83,
+      1,
+      "VAE"
+    ],
+    [
+      115,
+      6,
+      0,
+      83,
+      2,
+      "VAE"
+    ],
+    [
+      116,
+      77,
+      0,
+      83,
+      3,
+      "IMAGE"
+    ],
+    [
+      117,
+      78,
+      0,
+      83,
+      4,
+      "IMAGE"
+    ],
+    [
+      118,
+      79,
+      0,
+      83,
+      5,
+      "IMAGE"
+    ],
+    [
+      119,
+      80,
+      0,
+      83,
+      6,
+      "IMAGE"
+    ],
+    [
+      120,
+      81,
+      0,
+      83,
+      7,
+      "IMAGE"
+    ],
+    [
+      121,
+      82,
+      0,
+      83,
+      8,
+      "AUDIO"
+    ],
+    [
+      122,
+      3,
+      0,
+      85,
+      0,
+      "MODEL"
+    ],
+    [
+      123,
+      3,
+      0,
+      86,
+      0,
+      "MODEL"
+    ],
+    [
+      124,
+      83,
+      0,
+      86,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      125,
+      84,
+      0,
+      87,
+      0,
+      "NOISE"
+    ],
+    [
+      126,
+      86,
+      0,
+      87,
+      1,
+      "GUIDER"
+    ],
+    [
+      127,
+      8,
+      0,
+      87,
+      2,
+      "SAMPLER"
+    ],
+    [
+      128,
+      85,
+      0,
+      87,
+      3,
+      "SIGMAS"
+    ],
+    [
+      129,
+      83,
+      1,
+      87,
+      4,
+      "LATENT"
+    ],
+    [
+      130,
+      87,
+      0,
+      88,
+      0,
+      "LATENT"
+    ],
+    [
+      131,
+      5,
+      0,
+      88,
+      1,
+      "VAE"
+    ],
+    [
+      132,
+      87,
+      0,
+      89,
+      0,
+      "LATENT"
+    ],
+    [
+      133,
+      6,
+      0,
+      89,
+      1,
+      "VAE"
+    ],
+    [
+      134,
+      7,
+      0,
+      90,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      135,
+      88,
+      0,
+      90,
+      1,
+      "IMAGE"
+    ],
+    [
+      136,
+      90,
+      0,
+      91,
+      0,
+      "IMAGE"
+    ],
+    [
+      137,
+      91,
+      0,
+      92,
+      0,
+      "IMAGE"
+    ],
+    [
+      138,
+      89,
+      0,
+      92,
+      1,
+      "AUDIO"
+    ],
+    [
+      139,
+      92,
+      0,
+      93,
+      0,
+      "VIDEO"
+    ],
+    [
+      140,
+      4,
+      0,
+      98,
+      0,
+      "CLIP"
+    ],
+    [
+      141,
+      5,
+      0,
+      98,
+      1,
+      "VAE"
+    ],
+    [
+      142,
+      6,
+      0,
+      98,
+      2,
+      "VAE"
+    ],
+    [
+      143,
+      94,
+      0,
+      98,
+      3,
+      "IMAGE"
+    ],
+    [
+      144,
+      95,
+      0,
+      98,
+      4,
+      "IMAGE"
+    ],
+    [
+      145,
+      96,
+      0,
+      98,
+      5,
+      "IMAGE"
+    ],
+    [
+      146,
+      97,
+      0,
+      98,
+      6,
+      "AUDIO"
+    ],
+    [
+      147,
+      3,
+      0,
+      100,
+      0,
+      "MODEL"
+    ],
+    [
+      148,
+      3,
+      0,
+      101,
+      0,
+      "MODEL"
+    ],
+    [
+      149,
+      98,
+      0,
+      101,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      150,
+      99,
+      0,
+      102,
+      0,
+      "NOISE"
+    ],
+    [
+      151,
+      101,
+      0,
+      102,
+      1,
+      "GUIDER"
+    ],
+    [
+      152,
+      8,
+      0,
+      102,
+      2,
+      "SAMPLER"
+    ],
+    [
+      153,
+      100,
+      0,
+      102,
+      3,
+      "SIGMAS"
+    ],
+    [
+      154,
+      98,
+      1,
+      102,
+      4,
+      "LATENT"
+    ],
+    [
+      155,
+      102,
+      0,
+      103,
+      0,
+      "LATENT"
+    ],
+    [
+      156,
+      5,
+      0,
+      103,
+      1,
+      "VAE"
+    ],
+    [
+      157,
+      102,
+      0,
+      104,
+      0,
+      "LATENT"
+    ],
+    [
+      158,
+      6,
+      0,
+      104,
+      1,
+      "VAE"
+    ],
+    [
+      159,
+      7,
+      0,
+      105,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      160,
+      103,
+      0,
+      105,
+      1,
+      "IMAGE"
+    ],
+    [
+      161,
+      105,
+      0,
+      106,
+      0,
+      "IMAGE"
+    ],
+    [
+      162,
+      106,
+      0,
+      107,
+      0,
+      "IMAGE"
+    ],
+    [
+      163,
+      104,
+      0,
+      107,
+      1,
+      "AUDIO"
+    ],
+    [
+      164,
+      107,
+      0,
+      108,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Ortak Modeller — Blok 1 (S00 - S05)",
+      "bounding": [
+        20,
+        10,
+        400,
+        1445
+      ],
+      "color": "#2f5d62",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "S00 | Base | 11s (277f)",
+      "bounding": [
+        480,
+        15,
+        2120,
+        720
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "S01 | Base | 11s (277f) | Gündoğdu",
+      "bounding": [
+        480,
+        815,
+        2120,
+        720
+      ],
+      "color": "#3a6b5c",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "S02 | Extend | 11s (277f) | Kurdoğlu",
+      "bounding": [
+        480,
+        1615,
+        2430,
+        720
+      ],
+      "color": "#6c5b7b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "S03 | Base | 12s (294f) | Gündoğdu",
+      "bounding": [
+        480,
+        2415,
+        2120,
+        720
+      ],
+      "color": "#8a6042",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "S04 | Base | 11s (277f) | Selcan",
+      "bounding": [
+        480,
+        3215,
+        2120,
+        720
+      ],
+      "color": "#4b6b88",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "S05 | Base | 11s (277f) | Kurdoğlu",
+      "bounding": [
+        480,
+        4015,
+        2120,
+        720
+      ],
+      "color": "#5a7247",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [
+        80,
+        40
+      ]
+    }
+  },
+  "version": 0.4
+}
